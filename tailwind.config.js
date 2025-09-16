@@ -7,8 +7,10 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        raleway: ["Raleway", "sans-serif"],
-        switzer: ["Switzer", "sans-serif"],
+        inter: ["Inter", "sans-serif"],
+        outfit: ["Outfit", "sans-serif"],
+        aeonik: ["Aeonik", "sans-serif"],
+        playfair: ["Playfair", "sans-serif"]
       },
       spacing: {},
     },

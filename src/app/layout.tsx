@@ -1,24 +1,17 @@
 import type { Metadata } from 'next'
-import { Inter, Outfit, Playfair_Display } from 'next/font/google'
-import './globals.css'
+import localFont from "next/font/local";
+import "./styles/globals.css";
 
-const inter = Inter({ 
-  subsets: ['latin'],
-  variable: '--font-inter',
-  weight: ['400', '700']
-})
-
-const outfit = Outfit({ 
-  subsets: ['latin'],
-  variable: '--font-outfit',
-  weight: ['400', '600']
-})
-
-const playfair = Playfair_Display({ 
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  weight: ['800']
-})
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+});
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+});
 
 export const metadata: Metadata = {
   title: 'Tak24 - Få 3 tilbud fra kvalitetssikrede taktekkere',
@@ -27,12 +20,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode
-}) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="no" className={`${inter.variable} ${outfit.variable} ${playfair.variable}`}>
-      <body className={inter.className}>{children}</body>
+    <html lang="no">
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
     </html>
   )
 }
