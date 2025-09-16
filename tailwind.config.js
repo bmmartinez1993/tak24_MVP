@@ -10,7 +10,8 @@ module.exports = {
         inter: ["Inter", "sans-serif"],
         outfit: ["Outfit", "sans-serif"],
         aeonik: ["Aeonik", "sans-serif"],
-        playfair: ["Playfair", "sans-serif"]
+        playfair: ["Playfair", "sans-serif"],
+        helvetica: ["Helvetica", "sans-serif"]
       },
       spacing: {},
     },
