@@ -16,7 +16,7 @@ const AboutPage = (): JSX.Element => {
               height={40}
             />
 
-            <nav className="hidden md:flex items-center gap-5">
+            <nav className="hidden md:flex items-center gap-[18px]">
               <Link
                 href="#"
                 className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
@@ -42,7 +42,7 @@ const AboutPage = (): JSX.Element => {
                 Kvalitetssikring
               </Link>
               <Link
-                href="#"
+                href="/about"
                 className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
               >
                 Om oss
