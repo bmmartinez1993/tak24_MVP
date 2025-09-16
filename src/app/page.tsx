@@ -6,45 +6,47 @@ const LandingPage = (): JSX.Element => {
   return (
     <div className="min-h-screen bg-[#F5F6F7]">
       {/* Header */}
-      <header className="max-w-[1440px] mx-auto bg-white border-b border-['#ECECEC'] px-[135px] py-[18px]">
-        <div className="flex items-center justify-between">
-          <Image
-            src="/images/logo.svg"
-            alt="Logo Icon"
-            width={90}
-            height={40}
-          />
+      <header className="bg-white border-b border-['#ECECEC']">
+        <div className="max-w-[1440px] mx-auto px-[135px] py-[18px]">
+          <div className="flex items-center justify-between">
+            <Image
+              src="/images/logo.svg"
+              alt="Logo Icon"
+              width={90}
+              height={40}
+            />
 
-          <nav className="hidden md:flex items-center gap-5 pr-[54px]">
-            <Link
-              href="#"
-              className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
-            >
-              Kvalitetssikring
-            </Link>
-            <Link
-              href="#"
-              className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
-            >
-              Slik fungerer det
-            </Link>
-            <Link
-              href="#"
-              className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
-            >
-              Partner
-            </Link>
-            <Link
-              href="#"
-              className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
-            >
-              Om oss
-            </Link>
-          </nav>
+            <nav className="hidden md:flex items-center gap-5 pr-[54px]">
+              <Link
+                href="#"
+                className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
+              >
+                Kvalitetssikring
+              </Link>
+              <Link
+                href="#"
+                className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
+              >
+                Slik fungerer det
+              </Link>
+              <Link
+                href="#"
+                className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
+              >
+                Partner
+              </Link>
+              <Link
+                href="#"
+                className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
+              >
+                Om oss
+              </Link>
+            </nav>
 
-          <button className="font-outfit font-normal text-base leading-5 tracking-normal px-5 py-4 bg-[#212427] text-white rounded-lg">
-            Få 3 tilbud
-          </button>
+            <button className="font-outfit font-normal text-base leading-5 tracking-normal px-5 py-4 bg-[#212427] text-white rounded-lg">
+              Få 3 tilbud
+            </button>
+          </div>
         </div>
       </header>
 
@@ -56,8 +58,8 @@ const LandingPage = (): JSX.Element => {
         </h1>
 
         <p className="mt-4 font-outfit font-normal text-[18px] leading-6 tracking-normal text-[#212427] block">
-          Trygt, enkelt og kostnadsfritt &ndash; vi matcher deg med godkjente fagfolk
-          i løpet av 24 timer.
+          Trygt, enkelt og kostnadsfritt &ndash; vi matcher deg med godkjente
+          fagfolk i løpet av 24 timer.
         </p>
         <div className="flex items-start gap-[50px] mt-[71px] justify-center">
           <Image
@@ -272,8 +274,8 @@ const LandingPage = (): JSX.Element => {
             Vi gjør takprosjekt enklere
           </h2>
           <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
-            Mange betaler for mye, velger feil leverandør &ndash; eller ender opp med
-            dårlig arbeid. Våre kunder gjør det riktig fra start.
+            Mange betaler for mye, velger feil leverandør &ndash; eller ender
+            opp med dårlig arbeid. Våre kunder gjør det riktig fra start.
           </p>
         </div>
         <div className="relative mt-[48px] max-w-[1170px] flex flex-row gap-[30px] h-[270px]">
@@ -421,8 +423,8 @@ const LandingPage = (): JSX.Element => {
                 <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
                   Tak24 er en gratis tjeneste for deg som skal bytte,
                   rehabilitere eller legge nytt tak. Vi matcher deg med
-                  kvalitetssikrede taktekkere &ndash; helt uforpliktende. Du får rask
-                  oversikt over pris, prosess og valgmuligheter.
+                  kvalitetssikrede taktekkere &ndash; helt uforpliktende. Du får
+                  rask oversikt over pris, prosess og valgmuligheter.
                 </p>
               </div>
               <div className="flex flex-row gap-6">
