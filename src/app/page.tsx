@@ -1,332 +1,523 @@
-
 import React from "react";
 import Image from "next/image";
-import { Button } from "./components/ui/button";
-import { Card, CardContent } from "./components/ui/card";
-import { CheckCircle, Shield, Users, Clock, Star } from "lucide-react";
-
-const features = [
-  {
-    icon: Shield,
-    title: "Kvalitetssikrede taktekkere",
-    description: "Vi sjekker fagbrev, økonomi, referanser og godkjenninger – kun seriøse aktører får være med."
-  },
-  {
-    icon: Users,
-    title: "Trygg konkurranse",
-    description: "Opptil 3 taktekkere konkurrerer om oppdraget ditt. Du får bedre pris – uten å gå på kompromiss med kvalitet."
-  },
-  {
-    icon: Clock,
-    title: "Full oversikt",
-    description: "Du mottar konkrete tilbud og kan sammenligne pris, erfaring og tilgjengelighet – helt uforpliktende."
-  }
-];
-
-const processSteps = [
-  {
-    number: "1",
-    title: "Beskriv prosjektet",
-    description: "Fortell oss om takprosjektet ditt i et enkelt skjema"
-  },
-  {
-    number: "2", 
-    title: "Få tilbud",
-    description: "Motta opptil 3 tilbud fra kvalitetssikrede taktekkere"
-  },
-  {
-    number: "3",
-    title: "Velg den beste",
-    description: "Sammenlign og velg den taktekkeren som passer best for deg"
-  }
-];
-
-const benefits = [
-  "Kun kvalitetssikrede taktekkere",
-  "Sammenlign opptil 3 tilbud",
-  "Helt gratis og uforpliktende",
-  "Rask og enkel prosess",
-  "Trygg betaling og garanti",
-  "Kundeservice på norsk"
-];
+import Link from "next/link";
 
 const LandingPage = (): JSX.Element => {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#F5F6F7]">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="text-2xl font-bold text-[#212427]">
-            Tak24
-          </div>
-          
-          <nav className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-gray-600 hover:text-[#212427]">Prisguider</a>
-            <a href="#" className="text-gray-600 hover:text-[#212427]">Prosjektguider</a>
-            <a href="#" className="text-gray-600 hover:text-[#212427]">Byer</a>
-            <a href="#" className="text-gray-600 hover:text-[#212427]">Kvalitetssikring</a>
-            <a href="#" className="text-gray-600 hover:text-[#212427]">Om oss</a>
+      <header className="max-w-[1440px] mx-auto bg-white border-b border-['#ECECEC'] px-[135px] py-[18px]">
+        <div className="flex items-center justify-between">
+          <Image
+            src="/images/logo.svg"
+            alt="Logo Icon"
+            width={90}
+            height={40}
+          />
+
+          <nav className="hidden md:flex items-center gap-5 pr-[54px]">
+            <Link
+              href="#"
+              className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
+            >
+              Kvalitetssikring
+            </Link>
+            <Link
+              href="#"
+              className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
+            >
+              Slik fungerer det
+            </Link>
+            <Link
+              href="#"
+              className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
+            >
+              Partner
+            </Link>
+            <Link
+              href="#"
+              className="font-outfit font-normal text-[#212427] text-base leading-6 tracking-normal"
+            >
+              Om oss
+            </Link>
           </nav>
 
-          <Button className="bg-[#212427] hover:bg-[#212427]/90 text-white">
+          <button className="font-outfit font-normal text-base leading-5 tracking-normal px-5 py-4 bg-[#212427] text-white rounded-lg">
             Få 3 tilbud
-          </Button>
+          </button>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="bg-gray-50 py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h1 className="text-5xl font-bold text-[#212427] mb-6">
-              Spar tid og penger –<br />
-              få 3 tilbud fra kvalitetssikrede<br />
-              taktekkere
-            </h1>
-            
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Tak24 kobler deg med de beste taktekkerne i ditt område. Helt gratis og uforpliktende.
+      {/* Section 1 */}
+      <div className="max-w-[1440px] mx-auto text-center px-4 mt-[29px]">
+        <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-[#212427] block">
+          Spar tid og penger &ndash; <br />
+          få 3 tilbud fra sertifiserte taktekkere
+        </h1>
+
+        <p className="mt-4 font-outfit font-normal text-[18px] leading-6 tracking-normal text-[#212427] block">
+          Trygt, enkelt og kostnadsfritt &ndash; vi matcher deg med godkjente fagfolk
+          i løpet av 24 timer.
+        </p>
+        <div className="flex items-start gap-[50px] mt-[71px] justify-center">
+          <Image
+            src="/images/hero1.svg"
+            alt="Hero Section"
+            width={300}
+            height={300}
+          />
+          <div>
+            <div className="flex flex-row gap-[5px]">
+              <Image
+                src="/images/circle-fill.svg"
+                alt="Circle"
+                width={20}
+                height={23}
+              />
+              <label className="font-outfit font-medium text-[18px] leading-[26px] tracking-normal min-w-[130px] text-start">
+                Kvalitetssikret
+              </label>
+              <Image
+                src="/images/circle-fill.svg"
+                alt="Circle"
+                width={20}
+                height={23}
+              />
+              <label className="font-outfit font-medium text-[18px] leading-[26px] tracking-normal min-w-[160px] text-start">
+                100% uforpliktende
+              </label>
+              <Image
+                src="/images/circle-fill.svg"
+                alt="Circle"
+                width={20}
+                height={23}
+              />
+              <label className="font-outfit font-medium text-[18px] leading-[26px] tracking-normal min-w-[120px] text-start">
+                Lokale fagfolk
+              </label>
+            </div>
+            <button className="mt-[23px] px-6 py-4 rounded-lg bg-[#12B981] text-white font-outfit font-medium text-[18px] leading-[26px] tracking-normal mt-[53px]">
+              Det tar under 1 minutt &ndash; helt gratis →
+            </button>
+            <div className="mt-[43px] flex flex-row gap-2 items-center justify-center">
+              <Image
+                src="/images/rating.svg"
+                alt="Rating"
+                width={96}
+                height={20}
+              />
+              <label className="font-inter font-regular text-[16px] leading-[26px] text-[#262626]">
+                Anbefalt av huseiere over hele Norge
+              </label>
+            </div>
+            <p className="mt-[23px] font-inter font-bold text-[16px] leading-[26px] text-[#262626]">
+              Over 2500 fornøyde kunder har allerede brukt Tak24
             </p>
-
-            <Button size="lg" className="bg-[#4CAF50] hover:bg-[#4CAF50]/90 text-white px-8 py-4 text-lg">
-              Start her - få tilbud på 2 minutter
-            </Button>
           </div>
+          <Image
+            src="/images/hero2.svg"
+            alt="Hero Illustration"
+            width={300}
+            height={300}
+            className="pt-6"
+          />
+        </div>
+      </div>
 
-          {/* Illustrations */}
-          <div className="flex justify-center items-center space-x-12 mb-16">
-            <div className="text-center">
-              <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
-                <Users className="w-12 h-12 text-blue-600" />
-              </div>
-              <p className="text-sm text-gray-600">Kunde</p>
-            </div>
-            
-            <div className="flex-1 h-px bg-gray-300 relative">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="bg-white px-4">
-                  <div className="w-8 h-8 bg-[#4CAF50] rounded-full flex items-center justify-center">
-                    <CheckCircle className="w-5 h-5 text-white" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="text-center">
-              <div className="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center mb-4 mx-auto">
-                <Shield className="w-12 h-12 text-orange-600" />
-              </div>
-              <p className="text-sm text-gray-600">Taktekker</p>
+      {/* Section 2 */}
+      <div className="flex flex-col justify-center items-center mt-[64px]">
+        <div className="bg-[#FFDBA0] rounded-[100px] px-[35.5px] py-[2px]">
+          <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
+            3 enkle steg
+          </label>
+        </div>
+        <div className="mt-5 max-w-[462px] flex flex-col gap-2">
+          <p className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-[#212427]">
+            Slik fungerer det
+          </p>
+          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-[#212427]">
+            Enklere kan det ikke bli. Fyll ut, motta tilbud og velg &ndash; helt
+            gratis.
+          </p>
+        </div>
+        <div className="mt-11 max-w-[1170px] flex flex-row gap-6">
+          <div className="px-5 py-[25px] flex flex-col justify-center gap-[26px] border border-[#F4F4F4] bg-[#FFFFFF] rounded-[16px] gap-[26px] items-center flex-1">
+            <Image
+              src="/images/number1.svg"
+              alt="Card Number1"
+              width={79}
+              height={74}
+            />
+            <div className="flex flex-col gap-[11px]">
+              <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                Beskriv takjobben
+              </h4>
+              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-[#212427]">
+                Fortell oss om taket ditt &ndash; type arbeid, størrelse og
+                tidshorisont. Det tar under ett minutt.
+              </p>
             </div>
           </div>
-
-          {/* Trust Indicators */}
-          <div className="text-center">
-            <p className="text-gray-600 mb-4">Stol på oss</p>
-            <div className="flex justify-center items-center space-x-8">
-              <div className="flex items-center space-x-2">
-                <Star className="w-5 h-5 text-yellow-500 fill-current" />
-                <span className="font-semibold">4.8/5</span>
-                <span className="text-gray-600">rating</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Users className="w-5 h-5 text-blue-600" />
-                <span className="font-semibold">10,000+</span>
-                <span className="text-gray-600">fornøyde kunder</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Shield className="w-5 h-5 text-green-600" />
-                <span className="font-semibold">500+</span>
-                <span className="text-gray-600">godkjente taktekkere</span>
-              </div>
+          <div className="px-5 py-[25px] flex flex-col justify-center gap-[26px] border border-[#F4F4F4] bg-[#FFFFFF] rounded-[16px] gap-[26px] items-center flex-1">
+            <Image
+              src="/images/number2.svg"
+              alt="Card Number2"
+              width={79}
+              height={74}
+            />
+            <div className="flex flex-col gap-[11px]">
+              <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                Motta tilbud
+              </h4>
+              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-[#212427]">
+                Vi kobler deg med opptil tre forsikrede og godkjente taktekkere
+                i ditt område.
+              </p>
+            </div>
+          </div>
+          <div className="px-5 py-[25px] flex flex-col justify-center gap-[26px] border border-[#F4F4F4] bg-[#FFFFFF] rounded-[16px] gap-[26px] items-center flex-1">
+            <Image
+              src="/images/number3.svg"
+              alt="Card Number3"
+              width={79}
+              height={74}
+            />
+            <div className="flex flex-col gap-[11px]">
+              <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                Sammenlign og velg
+              </h4>
+              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-[#212427]">
+                Vurder pris, referanser og ledig kapasitet &ndash; og velg den
+                taktekkeren som passer best for deg.
+              </p>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Features Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-[#212427] mb-4">
-              Hvorfor Tak24?
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Vi vet at det kan være tidkrevende og risikabelt å velge håndverker. 
-              Derfor har vi laget en tjeneste som filtrerer ut useriøse aktører.
-            </p>
+      {/* Section 3 */}
+      <div className="flex flex-col justify-center items-center mt-[134px]">
+        <div className="bg-[#FFDBA0] rounded-[100px] px-[35.5px] py-[2px]">
+          <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
+            Kvalitetssikring
+          </label>
+        </div>
+        <div className="mt-4 max-w-[908px] flex flex-col gap-2">
+          <p className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-[#212427]">
+            Forhåndsgodkjente fagfolk
+          </p>
+          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-[#212427]">
+            Vi kvalitetssikrer alle samarbeidspartnere gjennom løpende kontroll
+            av økonomi, fagbrev, referanser og godkjenninger. Du skal være trygg
+            på at jobben blir gjort riktig &ndash; til avtalt tid og pris.
+          </p>
+        </div>
+        <div className="mt-[76px] max-w-[1170px] flex flex-row gap-[70px]">
+          <div className="flex flex-col justify-center gap-[26px] gap-8 items-center flex-1">
+            <Image src="/images/code.svg" alt="Code" width={92} height={92} />
+            <div className="flex flex-col gap-[11px]">
+              <p className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                Gode referanser
+              </p>
+              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                Vi sjekker at taktekkeren har levert godt arbeid og fornøyde
+                kunder &ndash; ikke bare én gang, men gang på gang.
+              </p>
+            </div>
           </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              return (
-                <Card key={index} className="text-center p-8 border-0 shadow-lg">
-                  <CardContent className="pt-6">
-                    <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Icon className="w-8 h-8 text-blue-600" />
-                    </div>
-                    <h3 className="text-xl font-bold text-[#212427] mb-4">
-                      {feature.title}
-                    </h3>
-                    <p className="text-gray-600">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              );
-            })}
+          <div className="flex flex-col justify-center gap-[26px] gap-8 items-center flex-1">
+            <Image src="/images/chart.svg" alt="Chart" width={92} height={92} />
+            <div className="flex flex-col gap-[11px]">
+              <p className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                Solid økonomi
+              </p>
+              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                Vi samarbeider kun med selskaper som har ryddig økonomi og
+                stabil drift &ndash; slik at du unngår useriøse aktører.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col justify-center gap-[26px] gap-8 items-center flex-1">
+            <Image
+              src="/images/certificate.svg"
+              alt="Certificate"
+              width={92}
+              height={92}
+            />
+            <div className="flex flex-col gap-[11px]">
+              <p className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                Riktige godkjenninger
+              </p>
+              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                Alle våre partnere har nødvendige godkjenninger og forsikringer.
+                Du slipper bekymringer, vi har gjort jobben for deg.
+              </p>
+            </div>
           </div>
         </div>
-      </section>
+        <button className="mt-[77px] rounded-lg px-5 py-[6px] bg-[#212427] font-outfit font-medium text-[16px] leading-[20px] tracking-normal text-white">
+          Les mer
+        </button>
+      </div>
 
-      {/* Process Section */}
-      <section className="bg-gray-50 py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-[#212427] mb-4">
-              Slik fungerer det
-            </h2>
-            <p className="text-xl text-gray-600">
-              Enkelt, trygt og effektivt
+      {/* Section 4 */}
+      <div className="flex flex-col justify-center items-center mt-[54px]">
+        <div className="bg-[#FFDBA0] rounded-[100px] px-[35.5px] py-[2px]">
+          <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
+            Anmeldelser
+          </label>
+        </div>
+        <div className="mt-7 max-w-[1170px] flex flex-col gap-4">
+          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-[#212427]">
+            Vi gjør takprosjekt enklere
+          </h2>
+          <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+            Mange betaler for mye, velger feil leverandør &ndash; eller ender opp med
+            dårlig arbeid. Våre kunder gjør det riktig fra start.
+          </p>
+        </div>
+        <div className="relative mt-[48px] max-w-[1170px] flex flex-row gap-[30px] h-[270px]">
+          <Image
+            src="/images/arrow-left.svg"
+            alt="Arrow Left"
+            width={56}
+            height={56}
+            className="absolute left-[-47px] top-[50%]"
+          />
+          <div className="flex flex-col justify-between flex-1 px-5 py-6 rounded-[16px] border border-[#E9E9E9] bg-white shadow-[8px_8px_30px_0px_#0000000A]">
+            <div className="flex flex-col gap-3">
+              <Image
+                src="/images/rating2.svg"
+                alt="Rating"
+                width={149}
+                height={28}
+              />
+              <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-[#212427]">
+                “Tak24 gjorde det utrolig enkelt å finne riktig taktekker. Jeg
+                fikk tre tilbud på én dag og valgte et firma med god pris og
+                mange gode referanser.”
+              </p>
+            </div>
+            <div className="flex flex-col">
+              <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-[#212427]">
+                Karianne S.
+              </p>
+              <p className="font-aeonik font-regular text-[14px] leading-[24px] tracking-normal text-[#212427]">
+                Oslo
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col justify-between flex-1 px-5 py-6 rounded-[16px] border border-[#E9E9E9] bg-white shadow-[8px_8px_30px_0px_#0000000A]">
+            <div className="flex flex-col gap-3">
+              <Image
+                src="/images/rating2.svg"
+                alt="Rating"
+                width={149}
+                height={28}
+              />
+              <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-[#212427]">
+                “Effektivt og trygt. Jeg fikk kontakt med tre seriøse aktører og
+                kunne enkelt sammenligne. Jobben ble utført som avtalt.”
+              </p>
+            </div>
+            <div className="flex flex-col">
+              <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-[#212427]">
+                Jørgen M.
+              </p>
+              <p className="font-aeonik font-regular text-[14px] leading-[24px] tracking-normal text-[#212427]">
+                Trondheim
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col justify-between flex-1 px-5 py-6 rounded-[16px] border border-[#E9E9E9] bg-white shadow-[8px_8px_30px_0px_#0000000A]">
+            <div className="flex flex-col gap-3">
+              <Image
+                src="/images/rating2.svg"
+                alt="Rating"
+                width={149}
+                height={28}
+              />
+              <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-[#212427]">
+                “Veldig fornøyd med prosessen! Tydelig kommunikasjon, god
+                oppfølging og gjort til avtalt pris.”
+              </p>
+            </div>
+            <div className="flex flex-col">
+              <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-[#212427]">
+                Anita R.
+              </p>
+              <p className="font-aeonik font-regular text-[14px] leading-[24px] tracking-normal text-[#212427]">
+                Bergen
+              </p>
+            </div>
+          </div>
+          <Image
+            src="/images/arrow-right.svg"
+            alt="Arrow Right"
+            width={56}
+            height={56}
+            className="absolute right-[-47px] top-[50%]"
+          />
+        </div>
+      </div>
+
+      {/* Section 5 */}
+      <div className="flex flex-row justify-between items-center mt-[214px] max-w-[1170px] mx-auto mb-[97px]">
+        <div className="flex flex-col gap-8 max-w-[500px]">
+          <div className="flex flex-col gap-3">
+            <p className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-[#212427]">
+              Alt du trenger å vite om Tak24
+            </p>
+            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+              Lær hvordan tak24.no fungerer, hvordan vi kvalitetssikrer firmaene
+              vi samarbeider med, og hvordan du kommer i gang med å finne riktig
+              takfirma for ditt prosjekt.
             </p>
           </div>
+          <div className="flex flex-wrap gap-3">
+            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                Om tak24.no
+              </label>
+            </div>
+            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                Slik fungerer det
+              </label>
+            </div>
+            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                Kvalitetssikring
+              </label>
+            </div>
+            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                Ofte stilte spørsmål
+              </label>
+            </div>
+            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                Samarbeid
+              </label>
+            </div>
+            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                Tak kalkulator
+              </label>
+            </div>
+          </div>
+        </div>
+        <Image src="/images/house.png" alt="House" width={500} height={500} />
+      </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {processSteps.map((step, index) => (
-              <div key={index} className="text-center">
-                <div className="w-16 h-16 bg-[#4CAF50] rounded-full flex items-center justify-center mx-auto mb-6">
-                  <span className="text-2xl font-bold text-white">{step.number}</span>
-                </div>
-                <h3 className="text-xl font-bold text-[#212427] mb-4">
-                  {step.title}
-                </h3>
-                <p className="text-gray-600">
-                  {step.description}
+      <footer className="pt-20 pb-5 bg-[#212427] border border-[#F4F4F4]">
+        <div className="max-w-[1170px] mx-auto flex flex-row">
+          <div className="flex-1">
+            <div className="max-w-[328px] flex flex-col gap-10">
+              <div className="flex flex-col gap-6">
+                <p className="font-playfair font-black text-[38.54px] leading-normal tracking-[4%] text-white">
+                  Tak24
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Tak24 er en gratis tjeneste for deg som skal bytte,
+                  rehabilitere eller legge nytt tak. Vi matcher deg med
+                  kvalitetssikrede taktekkere &ndash; helt uforpliktende. Du får rask
+                  oversikt over pris, prosess og valgmuligheter.
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl font-bold text-[#212427] mb-6">
-                Vi gjør takprosjekter enkle
-              </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Med Tak24 får du tilgang til Norges beste taktekkere. 
-                Vi har gjort jobben med å kvalitetssikre dem for deg.
-              </p>
-              
-              <div className="grid grid-cols-2 gap-4 mb-8">
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center space-x-3">
-                    <CheckCircle className="w-5 h-5 text-[#4CAF50] flex-shrink-0" />
-                    <span className="text-gray-700">{benefit}</span>
-                  </div>
-                ))}
-              </div>
-
-              <Button size="lg" className="bg-[#4CAF50] hover:bg-[#4CAF50]/90 text-white">
-                Få tilbud nå
-              </Button>
-            </div>
-
-            <div className="relative">
-              <Image 
-                src="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=600"
-                alt="Rødt hus med nytt tak"
-                width={600}
-                height={400}
-                className="rounded-2xl shadow-2xl w-full h-96 object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="bg-[#212427] py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-white mb-6">
-            Klar til å starte takprosjektet?
-          </h2>
-          <p className="text-xl text-gray-300 mb-8">
-            Få 3 tilbud fra kvalitetssikrede taktekkere i ditt område. 
-            Helt gratis og uforpliktende.
-          </p>
-          
-          <Button size="lg" className="bg-[#4CAF50] hover:bg-[#4CAF50]/90 text-white px-8 py-4 text-lg">
-            Start her - få tilbud på 2 minutter
-          </Button>
-          
-          <p className="text-gray-400 mt-4">
-            ✓ Gratis og uforpliktende ✓ Kun kvalitetssikrede taktekkere ✓ Svar innen 24 timer
-          </p>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-[#1a1a1a] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div>
-              <h3 className="text-2xl font-bold mb-6">Tak24</h3>
-              <p className="text-gray-400 mb-6">
-                Norges ledende plattform for å finne kvalitetssikrede taktekkere. 
-                Gratis, trygt og effektivt.
-              </p>
-              <div className="flex space-x-4">
-                <div className="w-8 h-8 bg-gray-700 rounded-full"></div>
-                <div className="w-8 h-8 bg-gray-700 rounded-full"></div>
-                <div className="w-8 h-8 bg-gray-700 rounded-full"></div>
+              <div className="flex flex-row gap-6">
+                <Image
+                  src="/images/facebook.svg"
+                  alt="Facebook"
+                  width={24}
+                  height={24}
+                />
+                <Image
+                  src="/images/instagram.svg"
+                  alt="Instagram"
+                  width={24}
+                  height={24}
+                />
+                <Image
+                  src="/images/linkedin.svg"
+                  alt="LinkedIn"
+                  width={24}
+                  height={24}
+                />
               </div>
             </div>
-
-            <div>
-              <h4 className="font-bold mb-4">TAK24</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white">Om oss</a></li>
-                <li><a href="#" className="hover:text-white">Eksperter</a></li>
-                <li><a href="#" className="hover:text-white">Kvalitetssikring</a></li>
-                <li><a href="#" className="hover:text-white">Samarbeid</a></li>
-                <li><a href="#" className="hover:text-white">Anmeldelser</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold mb-4">FINN HJELP</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white">Slik fungerer det</a></li>
-                <li><a href="#" className="hover:text-white">Ofte stilte spørsmål</a></li>
-                <li><a href="#" className="hover:text-white">Kontakt oss</a></li>
-                <li><a href="#" className="hover:text-white">Få 3 tilbud</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold mb-4">INNHOLD</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white">Områder</a></li>
-                <li><a href="#" className="hover:text-white">Prosjektguider</a></li>
-                <li><a href="#" className="hover:text-white">Prisguider</a></li>
-                <li><a href="#" className="hover:text-white">Alle Artikler</a></li>
-              </ul>
+          </div>
+          <div className="flex-1 pl-[15px]">
+            <div className="flex flex-row justify-between w-full">
+              <div className="flex flex-col gap-6 max-w-[115px]">
+                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
+                  TAK24
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Om oss
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Eksperter
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Kvalitetssikring
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Samarbeid
+                </p>
+              </div>
+              <div className="flex flex-col gap-6 max-w-[115px]">
+                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
+                  FINN HJELP
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Slik fungerer det
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Ofte stilte spørsmål
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Kontakt oss
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Få 3 tilbud
+                </p>
+              </div>
+              <div className="flex flex-col gap-6 max-w-[115px]">
+                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
+                  INNHOLD
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Områder
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Prosjektguider
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Prisguider
+                </p>
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
+                  Alle Artikler
+                </p>
+              </div>
             </div>
           </div>
-
-          <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400">
+        </div>
+        <div className="max-w-[1170px] mx-auto mt-[56px] border-t border-white/10 pt-6">
+          <div className="flex flex-row items-center justify-between">
+            <p className="font-outfit text-base text-white">
               © 2025 TAK24.NO | Alle rettigheter
             </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="text-gray-400 hover:text-white">Personvernerklæring</a>
-              <a href="#" className="text-gray-400 hover:text-white">Vilkår og betingelser</a>
+
+            <div className="flex items-center gap-x-4 text-base font-outfit text-white">
+              <a href="#" className="hover:underline">
+                Personvernerklæring
+              </a>
+              <div className="h-4 w-px bg-white/30"></div>{" "}
+              {/* This is the vertical line separator */}
+              <a href="#" className="hover:underline">
+                Vilkår og betingelser
+              </a>
             </div>
           </div>
         </div>
