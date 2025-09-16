@@ -1,107 +1,17 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./src/**/*.{html,js,ts,jsx,tsx}",
-    "app/**/*.{ts,tsx}",
-    "components/**/*.{ts,tsx}",
+    "./src/app/**/*.{js,ts,jsx,tsx}",
+    "./src/app/components/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
-      colors: {
-        actionaction: "var(--actionaction)",
-        "bgbg-gray-1": "var(--bgbg-gray-1)",
-        "bgbg-gray-2": "var(--bgbg-gray-2)",
-        "bgstroke-dark": "var(--bgstroke-dark)",
-        "bgstroke-light": "var(--bgstroke-light)",
-        bgwhite: "var(--bgwhite)",
-        "darkdark-50": "var(--darkdark-50)",
-        "darkdark-500": "var(--darkdark-500)",
-        "darkdark-900": "var(--darkdark-900)",
-        fontbody: "var(--fontbody)",
-        fontheader: "var(--fontheader)",
-        "green-i-success500": "var(--green-i-success500)",
-        white: "var(--white)",
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-      },
       fontFamily: {
-        "button-14px": "var(--button-14px-font-family)",
-        "button-16px": "var(--button-16px-font-family)",
-        "header-h1": "var(--header-h1-font-family)",
-        "header-h2": "var(--header-h2-font-family)",
-        "header-h3": "var(--header-h3-font-family)",
-        "header-h4": "var(--header-h4-font-family)",
-        "header-h5": "var(--header-h5-font-family)",
-        "m3-headline-small": "var(--m3-headline-small-font-family)",
-        "m3-title-large": "var(--m3-title-large-font-family)",
-        "medium-regular": "var(--medium-regular-font-family)",
-        "medium-semi-bold": "var(--medium-semi-bold-font-family)",
-        "normal-regular": "var(--normal-regular-font-family)",
-        "normal-semi-bold": "var(--normal-semi-bold-font-family)",
-        "small-regular": "var(--small-regular-font-family)",
-        sans: [
-          "ui-sans-serif",
-          "system-ui",
-          "sans-serif",
-          '"Apple Color Emoji"',
-          '"Segoe UI Emoji"',
-          '"Segoe UI Symbol"',
-          '"Noto Color Emoji"',
-        ],
+        raleway: ["Raleway", "sans-serif"],
+        switzer: ["Switzer", "sans-serif"],
       },
-      boxShadow: { "card-shadow": "var(--card-shadow)" },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-      },
+      spacing: {},
     },
-    container: { center: true, padding: "2rem", screens: { "2xl": "1400px" } },
   },
   plugins: [],
-  darkMode: ["class"],
 };
