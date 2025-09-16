@@ -107,6 +107,20 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: "Helvetica";
+  src: url("/fonts/Helvetica-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: url("/fonts/Helvetica-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
 body {
   /* color: var(--foreground); */
   /* background: var(--background); */
