@@ -36,7 +36,7 @@ const LandingPage = (): JSX.Element => {
                 Partner
               </Link>
               <Link
-                href="#"
+                href="/about"
                 className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
               >
                 Om oss

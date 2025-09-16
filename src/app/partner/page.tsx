@@ -42,7 +42,7 @@ const PartnerPage = (): JSX.Element => {
                 Byer
               </Link>
               <Link
-                href="#"
+                href="/about"
                 className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
               >
                 Om oss
@@ -353,7 +353,7 @@ const PartnerPage = (): JSX.Element => {
                   Rettferdig fordeling
                 </h4>
                 <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
-                  Alle partnere har like sjanser – systemet sørger for
+                  Alle partnere har like sjanser &ndash; systemet sørger for
                   transparent og rettferdig lead-fordeling.
                 </p>
               </div>
