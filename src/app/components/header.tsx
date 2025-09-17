@@ -27,7 +27,7 @@ export default function Header() {
               Slik fungerer det
             </Link>
             <Link
-              href="#"
+              href="/quality"
               className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
             >
               Kvalitetssikring

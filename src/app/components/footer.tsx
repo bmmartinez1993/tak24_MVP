@@ -11,7 +11,7 @@ const columns: NavColumn[] = [
     items: [
       { label: "Om oss", href: "/about" },
       { label: "Team", href: "/team" },
-      { label: "Kvalitetssikring", href: "#" },
+      { label: "Kvalitetssikring", href: "/quality" },
       { label: "Samarbeid", href: "#" },
       { label: "Anmeldelser", href: "#"},
     ],
