@@ -21,7 +21,7 @@ export default function Header() {
 
           <nav className="hidden md:flex items-center gap-5 pr-[54px]">
             <Link
-              href="#"
+              href="/howitworks"
               className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
             >
               Slik fungerer det
