@@ -21,7 +21,7 @@ const columns: NavColumn[] = [
     items: [
       { label: "Slik fungerer det", href: "/howitworks" },
       { label: "Ofte stilte spørsmål", href: "#" },
-      { label: "Kontakt oss", href: "#" },
+      { label: "Kontakt oss", href: "/contact" },
       { label: "Få 3 tilbud", href: "#" },
     ],
   },
