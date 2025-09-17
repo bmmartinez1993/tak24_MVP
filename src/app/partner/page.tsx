@@ -1,61 +1,9 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 
 const PartnerPage = (): JSX.Element => {
   return (
-    <div className="min-h-screen bg-[#F5F6F7]">
-      {/* Header */}
-      <header className="bg-white border-b border-['#ECECEC']">
-        <div className="max-w-[1250px] mx-auto px-10 py-[18px]">
-          <div className="flex items-center justify-between">
-            <Image
-              src="/images/logo.svg"
-              alt="Logo Icon"
-              width={90}
-              height={40}
-            />
-
-            <nav className="hidden md:flex items-center gap-5">
-              <Link
-                href="#"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Kvalitetssikring
-              </Link>
-              <Link
-                href="#"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Prisguider
-              </Link>
-              <Link
-                href="#"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Prosjektguider
-              </Link>
-              <Link
-                href="#"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Byer
-              </Link>
-              <Link
-                href="/about"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Om oss
-              </Link>
-            </nav>
-
-            <button className="font-outfit font-regular text-base leading-5 tracking-normal px-5 py-4 bg-[#212427] text-white rounded-lg">
-              Få 3 tilbud
-            </button>
-          </div>
-        </div>
-      </header>
-
+    <>
       {/* Breadcucumber */}
       <div className="max-w-[1250px] mx-auto px-8 mt-[19px] flex flex-row gap-2">
         <div className="flex flex-row gap-1">
@@ -131,7 +79,6 @@ const PartnerPage = (): JSX.Element => {
           <button className="pt-[20px] px-[97px] py-4 rounded-lg bg-[#12B981] text-white font-outfit font-medium text-[18px] leading-[26px] tracking-normal">
             Bli partner i dag →
           </button>
-
           <Image
             src="/images/hero2.svg"
             alt="Partner Illustration"
@@ -324,8 +271,8 @@ const PartnerPage = (): JSX.Element => {
           <div className="flex flex-col justify-between flex-1 px-5 py-10 rounded-[16px] border border-[#F4F4F4] bg-white">
             <div className="flex flex-col items-center gap-8">
               <Image
-                src="/images/check_shape.svg"
-                alt="Check"
+                src="/images/describe.svg"
+                alt="Describe"
                 width={60}
                 height={60}
               />
@@ -343,8 +290,8 @@ const PartnerPage = (): JSX.Element => {
           <div className="flex flex-col justify-between flex-1 px-5 py-10 rounded-[16px] border border-[#F4F4F4] bg-white">
             <div className="flex flex-col items-center gap-8">
               <Image
-                src="/images/home_plus.svg"
-                alt="Home Plus"
+                src="/images/matching.svg"
+                alt="Matching"
                 width={60}
                 height={60}
               />
@@ -362,7 +309,7 @@ const PartnerPage = (): JSX.Element => {
           <div className="flex flex-col justify-between flex-1 px-5 py-10 rounded-[16px] border border-[#F4F4F4] bg-white">
             <div className="flex flex-col items-center gap-8">
               <Image
-                src="/images/controller.svg"
+                src="/images/security.svg"
                 alt="Controller"
                 width={60}
                 height={60}
@@ -508,124 +455,7 @@ const PartnerPage = (): JSX.Element => {
           </div>
         </div>
       </div>
-
-      {/* Footer */}
-      <footer className="pt-[121px] pb-5 bg-[#212427] border border-[#F4F4F4]">
-        <div className="max-w-[1170px] mx-auto flex flex-row">
-          <div className="flex-1">
-            <div className="max-w-[328px] flex flex-col gap-10">
-              <div className="flex flex-col gap-6">
-                <p className="font-playfair font-black text-[38.54px] leading-normal tracking-[4%] text-white">
-                  Tak24
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Tak24 er en gratis tjeneste for deg som skal bytte,
-                  rehabilitere eller legge nytt tak. Vi matcher deg med
-                  kvalitetssikrede taktekkere &ndash; helt uforpliktende. Du får
-                  rask oversikt over pris, prosess og valgmuligheter.
-                </p>
-              </div>
-              <div className="flex flex-row gap-6">
-                <Image
-                  src="/images/facebook.svg"
-                  alt="Facebook"
-                  width={24}
-                  height={24}
-                />
-                <Image
-                  src="/images/instagram.svg"
-                  alt="Instagram"
-                  width={24}
-                  height={24}
-                />
-                <Image
-                  src="/images/linkedin.svg"
-                  alt="LinkedIn"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="flex-1 pl-[15px]">
-            <div className="flex flex-row justify-between w-full">
-              <div className="flex flex-col gap-6 max-w-[115px]">
-                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
-                  TAK24
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Om oss
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Eksperter
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Kvalitetssikring
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Samarbeid
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Anmeldelser
-                </p>
-              </div>
-              <div className="flex flex-col gap-6 max-w-[115px]">
-                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
-                  FINN HJELP
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Slik fungerer det
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Ofte stilte spørsmål
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Kontakt oss
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Få 3 tilbud
-                </p>
-              </div>
-              <div className="flex flex-col gap-6 max-w-[115px]">
-                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
-                  INNHOLD
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Områder
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Prosjektguider
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Prisguider
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Alle Artikler
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-[1170px] mx-auto mt-[56px] border-t border-white/10 pt-6">
-          <div className="flex flex-row items-center justify-between">
-            <p className="font-outfit text-base text-white">
-              © 2025 TAK24.NO | Alle rettigheter
-            </p>
-
-            <div className="flex items-center gap-x-4 text-base font-outfit text-white">
-              <a href="#" className="hover:underline">
-                Personvernerklæring
-              </a>
-              <div className="h-4 w-px bg-white/30"></div>{" "}
-              {/* This is the vertical line separator */}
-              <a href="#" className="hover:underline">
-                Vilkår og betingelser
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </>
   );
 };
 

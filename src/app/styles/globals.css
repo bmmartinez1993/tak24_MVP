@@ -126,3 +126,30 @@ body {
   /* background: var(--background); */
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.timeline-container {
+  position: relative; /* This is the anchor for the line */
+}
+
+/* This creates the vertical line */
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  
+  /* Positioning the line */
+  left: 20px; /* Adjust this value to center the line with your numbers */
+  top: 20px;    /* Adds space at the top */
+  bottom: 220px; /* Adds space at the bottom */
+  
+  /* Styling the line */
+  width: 1px;
+  background-color: #212427; /* A light gray color */
+  opacity: 0.4;
+  z-index: 1;
+}
+
+/* The number wrapper gets a position and a higher z-index */
+.timeline-number {
+  position: relative; /* This is required for z-index to work */
+  z-index: 2;         /* Layer 2 (Top) */
+}

@@ -1,55 +1,10 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import StarRating from "@/app/components/starrating";
 
 const LandingPage = (): JSX.Element => {
   return (
-    <div className="min-h-screen bg-[#F5F6F7]">
-      {/* Header */}
-      <header className="bg-white border-b border-['#ECECEC']">
-        <div className="max-w-[1210px] mx-auto px-5 py-[18px]">
-          <div className="flex items-center justify-between">
-            <Image
-              src="/images/logo.svg"
-              alt="Logo Icon"
-              width={90}
-              height={40}
-            />
-
-            <nav className="hidden md:flex items-center gap-5 pr-[54px]">
-              <Link
-                href="#"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Kvalitetssikring
-              </Link>
-              <Link
-                href="#"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Slik fungerer det
-              </Link>
-              <Link
-                href="/partner"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Partner
-              </Link>
-              <Link
-                href="/about"
-                className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
-              >
-                Om oss
-              </Link>
-            </nav>
-
-            <button className="font-outfit font-regular text-base leading-5 tracking-normal px-5 py-4 bg-[#212427] text-white rounded-lg">
-              Få 3 tilbud
-            </button>
-          </div>
-        </div>
-      </header>
-
+    <>
       {/* Section 1 */}
       <div className="max-w-[1440px] mx-auto text-center px-4 mt-[29px]">
         <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-[#212427] block">
@@ -102,12 +57,7 @@ const LandingPage = (): JSX.Element => {
               Det tar under 1 minutt &ndash; helt gratis →
             </button>
             <div className="mt-[43px] flex flex-row gap-2 items-center justify-center">
-              <Image
-                src="/images/rating.svg"
-                alt="Rating"
-                width={96}
-                height={20}
-              />
+              <StarRating />
               <label className="font-inter font-regular text-[16px] leading-[26px] text-[#262626]">
                 Anbefalt av huseiere over hele Norge
               </label>
@@ -119,9 +69,8 @@ const LandingPage = (): JSX.Element => {
           <Image
             src="/images/hero2.svg"
             alt="Hero Illustration"
-            width={300}
-            height={300}
-            className="pt-6"
+            width={298}
+            height={298}
           />
         </div>
       </div>
@@ -411,121 +360,7 @@ const LandingPage = (): JSX.Element => {
         </div>
         <Image src="/images/house.png" alt="House" width={500} height={500} />
       </div>
-
-      {/* Footer */}
-      <footer className="pt-20 pb-5 bg-[#212427] border border-[#F4F4F4]">
-        <div className="max-w-[1170px] mx-auto flex flex-row">
-          <div className="flex-1">
-            <div className="max-w-[328px] flex flex-col gap-10">
-              <div className="flex flex-col gap-6">
-                <p className="font-playfair font-black text-[38.54px] leading-normal tracking-[4%] text-white">
-                  Tak24
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Tak24 er en gratis tjeneste for deg som skal bytte,
-                  rehabilitere eller legge nytt tak. Vi matcher deg med
-                  kvalitetssikrede taktekkere &ndash; helt uforpliktende. Du får
-                  rask oversikt over pris, prosess og valgmuligheter.
-                </p>
-              </div>
-              <div className="flex flex-row gap-6">
-                <Image
-                  src="/images/facebook.svg"
-                  alt="Facebook"
-                  width={24}
-                  height={24}
-                />
-                <Image
-                  src="/images/instagram.svg"
-                  alt="Instagram"
-                  width={24}
-                  height={24}
-                />
-                <Image
-                  src="/images/linkedin.svg"
-                  alt="LinkedIn"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="flex-1 pl-[15px]">
-            <div className="flex flex-row justify-between w-full">
-              <div className="flex flex-col gap-6 max-w-[115px]">
-                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
-                  TAK24
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Om oss
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Eksperter
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Kvalitetssikring
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Samarbeid
-                </p>
-              </div>
-              <div className="flex flex-col gap-6 max-w-[115px]">
-                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
-                  FINN HJELP
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Slik fungerer det
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Ofte stilte spørsmål
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Kontakt oss
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Få 3 tilbud
-                </p>
-              </div>
-              <div className="flex flex-col gap-6 max-w-[115px]">
-                <p className="font-inter font-bold text-[20px] leading-[26px] tracking-normal text-white">
-                  INNHOLD
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Områder
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Prosjektguider
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Prisguider
-                </p>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-white">
-                  Alle Artikler
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-[1170px] mx-auto mt-[56px] border-t border-white/10 pt-6">
-          <div className="flex flex-row items-center justify-between">
-            <p className="font-outfit text-base text-white">
-              © 2025 TAK24.NO | Alle rettigheter
-            </p>
-
-            <div className="flex items-center gap-x-4 text-base font-outfit text-white">
-              <a href="#" className="hover:underline">
-                Personvernerklæring
-              </a>
-              <div className="h-4 w-px bg-white/30"></div>{" "}
-              {/* This is the vertical line separator */}
-              <a href="#" className="hover:underline">
-                Vilkår og betingelser
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </>
   );
 };
 
