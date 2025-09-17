@@ -11,7 +11,19 @@ module.exports = {
         outfit: ["Outfit", "sans-serif"],
         aeonik: ["Aeonik", "sans-serif"],
         playfair: ["Playfair", "sans-serif"],
-        helvetica: ["Helvetica", "sans-serif"]
+        helvetica: ["Helvetica", "sans-serif"],
+      },
+      keyframes: {
+        'pulse-star': {
+          // Starts and ends at normal size, pulses bigger in the middle
+          '0%': { transform: 'scale(0)' },
+          '100%': { transform: 'scale(1)' },
+          '50%': { transform: 'scale(1.3)' },
+        },
+      },
+      animation: {
+        // Renamed for clarity
+        'pulse-star': 'pulse-star 0.4s ease-in-out forwards',
       },
       spacing: {},
     },
