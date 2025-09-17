@@ -33,7 +33,7 @@ export default function Header() {
               Kvalitetssikring
             </Link>
             <Link
-              href="/partner"
+              href="/partners"
               className="font-outfit font-regular text-[#212427] text-base leading-6 tracking-normal"
             >
               Partner
