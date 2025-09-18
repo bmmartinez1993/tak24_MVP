@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import StarRating from "@/app/components/starrating";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
@@ -39,9 +40,11 @@ const LandingPage = (): JSX.Element => {
                 Lokale fagfolk
               </label>
             </div>
-            <button className="mt-[23px] px-6 py-4 rounded-lg bg-[#12B981] text-white font-outfit font-medium text-[18px] leading-[26px] tracking-normal mt-[53px]">
-              Det tar under 1 minutt &ndash; helt gratis →
-            </button>
+            <Link href="/tilbud">
+              <button className="mt-[23px] px-6 py-4 rounded-lg bg-highlight hover:bg-hover text-white font-outfit font-medium text-[18px] leading-[26px] tracking-normal mt-[53px]">
+                Det tar under 1 minutt &ndash; helt gratis →
+              </button>
+            </Link>
             <div className="mt-[43px] flex flex-row gap-2 items-center justify-center">
               <StarRating />
               <label className="font-inter font-regular text-[16px] leading-[26px] text-[#262626]">
@@ -80,7 +83,9 @@ const LandingPage = (): JSX.Element => {
         <div className="mt-11 max-w-[1170px] flex flex-row gap-6">
           <div className="px-5 py-[25px] flex flex-col justify-start gap-[26px] border border-[#F4F4F4] bg-[#FFFFFF] rounded-[16px] gap-[26px] items-center flex-1">
             <div className="w-[79px] h-[74px] flex flex-row items-center justify-center rounded-[16px] bg-secondary">
-              <label className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-white">1</label>
+              <label className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-white">
+                1
+              </label>
             </div>
             <div className="flex flex-col gap-[11px]">
               <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-primary">
@@ -94,7 +99,9 @@ const LandingPage = (): JSX.Element => {
           </div>
           <div className="px-5 py-[25px] flex flex-col justify-start gap-[26px] border border-[#F4F4F4] bg-[#FFFFFF] rounded-[16px] gap-[26px] items-center flex-1">
             <div className="w-[79px] h-[74px] flex flex-row items-center justify-center rounded-[16px] bg-secondary">
-              <label className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-white">2</label>
+              <label className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-white">
+                2
+              </label>
             </div>
             <div className="flex flex-col gap-[11px]">
               <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-primary">
@@ -108,7 +115,9 @@ const LandingPage = (): JSX.Element => {
           </div>
           <div className="px-5 py-[25px] flex flex-col justify-start gap-[26px] border border-[#F4F4F4] bg-[#FFFFFF] rounded-[16px] gap-[26px] items-center flex-1">
             <div className="w-[79px] h-[74px] flex flex-row items-center justify-center rounded-[16px] bg-secondary">
-              <label className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-white">3</label>
+              <label className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-white">
+                3
+              </label>
             </div>
             <div className="flex flex-col gap-[11px]">
               <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-primary">
@@ -183,9 +192,11 @@ const LandingPage = (): JSX.Element => {
             </div>
           </div>
         </div>
-        <button className="mt-[77px] rounded-lg px-5 py-[6px] bg-highlight font-outfit font-medium text-[16px] leading-[20px] tracking-normal text-white">
-          Les mer
-        </button>
+        <Link href="/kvalitetssikring">
+          <button className="mt-[77px] rounded-lg px-5 py-[6px] bg-highlight hover:bg-hover font-outfit font-medium text-[16px] leading-[20px] tracking-normal text-white">
+            Les mer
+          </button>
+        </Link>
       </div>
 
       {/* Section 4 */}

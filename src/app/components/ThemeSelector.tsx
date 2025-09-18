@@ -45,7 +45,7 @@ export default function ThemeSelector() {
       {/* The main button that shows the current theme icon */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-center w-12 h-12 rounded-full bg-background text-foreground shadow-lg hover:bg-muted transition-colors"
+        className="flex items-center justify-center w-12 h-12 rounded-full bg-background text-foreground shadow-lg"
         aria-label="Toggle theme"
       >
         {themeIcons[theme as string]}

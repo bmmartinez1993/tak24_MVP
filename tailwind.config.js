@@ -31,6 +31,7 @@ module.exports = {
         primary: 'var(--primary)',
         secondary: 'var(--secondary)',
         highlight: 'var(--highlight)',
+        hover: 'var(--hover)',
       },      
       spacing: {},
     },
