@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import Breadcrumb from '@/app/components/BreadCrumb';
+import Breadcrumb from '@/app/components/breadcrumb';
 
 const ThankYouClientPage = (): JSX.Element => {
   const breadcrumbItems = [

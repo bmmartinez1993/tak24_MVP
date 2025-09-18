@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Breadcrumb from "@/app/components/BreadCrumb";
+import Breadcrumb from "@/app/components/breadcrumb";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
 const PartnerPage = (): JSX.Element => {

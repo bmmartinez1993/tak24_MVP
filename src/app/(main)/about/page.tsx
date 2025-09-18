@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import Breadcrumb from "@/app/components/BreadCrumb";
+import Breadcrumb from "@/app/components/breadcrumb";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
 const AboutPage = (): JSX.Element => {

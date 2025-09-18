@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import StarRating from "@/app/components/StarRating";
+import StarRating from "@/app/components/starrating";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
 const LandingPage = (): JSX.Element => {

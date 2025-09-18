@@ -1,5 +1,5 @@
 import React from "react";
-import Breadcrumb from "@/app/components/BreadCrumb";
+import Breadcrumb from "@/app/components/breadcrumb";
 
 const Terms = (): JSX.Element => {
   const breadcrumbItems = [

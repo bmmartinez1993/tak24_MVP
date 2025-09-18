@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Breadcrumb from "@/app/components/BreadCrumb";
+import Breadcrumb from "@/app/components/breadcrumb";
 
 export default async function TeamBioPage({
   params,
