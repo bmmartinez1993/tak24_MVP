@@ -109,11 +109,11 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-x-4 text-base font-outfit text-white">
-            <Link href="#" className="hover:underline">
+            <Link href="/policy" className="hover:underline">
               Personvernerklæring
             </Link>
             <span aria-hidden className="h-4 w-px bg-white/30"></span>
-            <Link href="#" className="hover:underline">
+            <Link href="/policy" className="hover:underline">
               Vilkår og betingelser
             </Link>
           </div>
