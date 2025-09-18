@@ -188,7 +188,7 @@ const Contact = (): JSX.Element => {
                 Bygdøy Allé 111, Oslo
               </p>
               <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
-                Tilgjengelig mandag – fredag, 09.00 – 18.00
+                Tilgjengelig mandag &ndash; fredag, 09.00 &ndash; 18.00
               </p>
             </div>
           </div>          
