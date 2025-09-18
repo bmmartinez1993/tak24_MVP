@@ -74,7 +74,7 @@ const HowItWorks = (): JSX.Element => {
               </div>
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
-                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normale text-[#212427]">
+                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
                     Beskriv takjobben du trenger hjelp til
                   </h3>
                   <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
@@ -147,7 +147,7 @@ const HowItWorks = (): JSX.Element => {
               </div>
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
-                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normale text-[#212427]">
+                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
                     Bli kontaktet av opptil 3 godkjente taktekkere
                   </h3>
                   <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
@@ -219,7 +219,7 @@ const HowItWorks = (): JSX.Element => {
               </div>
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
-                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normale text-[#212427]">
+                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
                     Sammenlign tilbud &ndash; og velg det som passer best
                   </h3>
                   <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
@@ -298,8 +298,7 @@ const HowItWorks = (): JSX.Element => {
           </p>
         </div>
         <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626]">
-          Her finner du svar på noen av de vanligste spørsmålene om vår
-          tjeneste.
+          Her finner du svar på de vanligste spørsmålene knyttet til vår tjeneste.
         </p>
         <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
           <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />

@@ -11,7 +11,7 @@ const columns: NavColumn[] = [
     items: [
       { label: "Om oss", href: "/about" },
       { label: "Team", href: "/team" },
-      { label: "Kvalitetssikring", href: "#" },
+      { label: "Kvalitetssikring", href: "/quality" },
       { label: "Samarbeid", href: "#" },
       { label: "Anmeldelser", href: "#"},
     ],
@@ -20,8 +20,8 @@ const columns: NavColumn[] = [
     title: "FINN HJELP",
     items: [
       { label: "Slik fungerer det", href: "/howitworks" },
-      { label: "Ofte stilte spørsmål", href: "#" },
-      { label: "Kontakt oss", href: "#" },
+      { label: "Ofte stilte spørsmål", href: "/faq" },
+      { label: "Kontakt oss", href: "/contact" },
       { label: "Få 3 tilbud", href: "#" },
     ],
   },
