@@ -1,10 +1,42 @@
-import React from "react";
+"use client";
+
+import React, { useState } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/app/components/breadcrumb";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
+const aboutFaqData = [
+  {
+    question: "Er Tak24 gratis å bruke?",
+    answer: "Ja, tjenesten er helt gratis og uforpliktende for deg som kunde. Det er taktekkeren som betaler for å være en del av plattformen."
+  },
+  {
+    question: "Hvem får jeg tilbud fra?",
+    answer: "Du får tilbud fra opptil tre forhåndsgodkjente taktekkere i ditt område. Alle er valgt ut basert på erfaring, kapasitet og geografisk dekning."
+  },
+  {
+    question: "Hvordan kvalitetssikrer dere taktekkere?",
+    answer: "Vi sjekker referanser, fagbrev, økonomi, nødvendige godkjenninger og gyldige forsikringer. Kun seriøse aktører får være med i nettverket vårt."
+  },
+  {
+    question: "Hvordan sikrer dere hvitt arbeid?",
+    answer: "Alle samarbeidende taktekkere må dokumentere at de driver lovlig virksomhet med registrert firma og nødvendige forsikringer. Dermed kan du være trygg på at jobben utføres hvitt."
+  },
+  {
+    question: "Hva skjer etter at jeg har sendt inn skjemaet?",
+    answer: "Når du sender inn skjemaet, kobler vi deg opp mot opptil tre taktekkere som passer ditt prosjekt. Kort tid etter mottar du tilbud du kan sammenligne og vurdere i ro og mak."
+  }
+];
+
 const AboutPage = (): JSX.Element => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0); // First item is open by default
+
+  const handleToggle = (index: number) => {
+    // Set the new index, or null if the same one is clicked again (to close it)
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   const breadcrumbItems = [
     { label: "Tak24", href: "/" },
     { label: "Om oss", href: "/om-oss" },
@@ -242,96 +274,58 @@ const AboutPage = (): JSX.Element => {
       </div>
 
       {/* Section 7 */}
-      <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[152px] mb-[36px]">
-        <div className="w-fit bg-[#FFDBA0] rounded-[100px] px-[46px] py-[2px]">
-          <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
-            Om oss
-          </label>
-        </div>
-        <div className="mt-4 max-w-[440px] flex flex-col gap-2">
-          <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-primary">
-            Ofte stilte spørsmål & svar
-          </p>
-        </div>
-        <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626]">
-          Her finner du svar på noen av de vanligste spørsmålene om vår
-          tjeneste.
+    <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[152px] mb-[36px]">
+      {/* --- This top section is identical to your original code --- */}
+      <div className="w-fit bg-[#FFDBA0] rounded-[100px] px-[46px] py-[2px]">
+        <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
+          Om oss
+        </label>
+      </div>
+      <div className="mt-4 max-w-[440px] flex flex-col gap-2">
+        <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-primary">
+          Ofte stilte spørsmål & svar
         </p>
-        <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
-          <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />
-          <div className="flex flex-col max-w-[670px] w-full gap-5">
-            <div className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
+      </div>
+      <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626]">
+        Her finner du svar på noen av de vanligste spørsmålene om vår tjeneste.
+      </p>
+
+      {/* --- FAQ Accordion Section --- */}
+      <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
+        <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />
+        <div className="flex flex-col max-w-[670px] w-full gap-5">
+          {aboutFaqData.map((item, index) => (
+            <div key={index} className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
+              <div
+                className="flex flex-row justify-between items-center cursor-pointer"
+                onClick={() => handleToggle(index)}
+              >
                 <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Er Tak24 gratis å bruke?
+                  {item.question}
                 </p>
                 <Image
-                  src="/images/minus.svg"
-                  alt="Minus"
+                  src={openIndex === index ? "/images/minus.svg" : "/images/plus.svg"}
+                  alt={openIndex === index ? "Minus" : "Plus"}
                   width={24}
                   height={24}
+                  className="transition-transform duration-300"
+                  style={{ transform: openIndex === index ? 'rotate(180deg)' : 'rotate(0deg)' }}
                 />
               </div>
-              <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-primary">
-                Ja, tjenesten er helt gratis og uforpliktende for deg som kunde.
-                Det er taktekkeren som betaler for å være en del av plattformen.
-              </p>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvem får jeg tilbud fra?
+              {/* The answer container with smooth transition */}
+              <div
+                className="overflow-hidden transition-all duration-500 ease-in-out"
+                style={{ maxHeight: openIndex === index ? '200px' : '0px' }}
+              >
+                <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-primary pt-2">
+                  {item.answer}
                 </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
               </div>
             </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvordan kvalitetssikrer dere taktekkere?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvordan sikrer dere hvitt arbeid?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hva skjer etter at jeg har sendt inn skjemaet?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
+    </div>
 
       <div className="flex flex-row justify-center items-center mb-[42px] pr-[38px]">
         <Link href="/faq">

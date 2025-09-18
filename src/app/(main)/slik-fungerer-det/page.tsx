@@ -1,10 +1,47 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/app/components/breadcrumb";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
+const faqData = [
+  {
+    question: "Hva koster det å bruke Tak24?",
+    answer:
+      "Det er helt gratis og uforpliktende å bruke Tak24. Du betaler ingenting for å motta tilbud fra godkjente taktekkere.",
+  },
+  {
+    question: "Hvordan velger dere hvilke taktekkere jeg får tilbud fra?",
+    answer:
+      "Vi matcher deg med opptil tre taktekkere basert på prosjektets type og din lokasjon. På den måten får du relevante tilbud fra fagfolk som faktisk kan ta oppdraget.",
+  },
+  {
+    question: "Er taktekkerne kvalitetssikret?",
+    answer:
+      "Ja, alle taktekkere vi samarbeider med er forhåndskvalifiserte. Vi sjekker erfaring, referanser og at selskapet oppfyller krav til godkjenninger og forsikringer.",
+  },
+  {
+    question: "Hva skjer etter at jeg har sendt inn skjemaet?",
+    answer:
+      "Når du sender inn skjemaet, mottar de utvalgte taktekkerne informasjon om prosjektet ditt. Kort tid etter vil du få opptil tre tilbud, som du kan sammenligne i ro og mak.",
+  },
+  {
+    question: "Er jeg forpliktet til å takke ja til et tilbud?",
+    answer:
+      "Nei, du står helt fritt til å velge om du vil gå videre med et tilbud eller ikke. Det er ingen forpliktelser knyttet til å bruke Tak24.",
+  },
+];
+
 const HowItWorks = (): JSX.Element => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0); // First item is open by default
+
+  const handleToggle = (index: number) => {
+    // Set the new index, or null if the same one is clicked again (to close it)
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   const breadcrumbItems = [
     { label: "Tak24", href: "/" },
     { label: "Slik fungerer det", href: "/slik-fungerer-det" },
@@ -239,6 +276,7 @@ const HowItWorks = (): JSX.Element => {
 
       {/* Section 4 */}
       <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[148px] mb-[93px]">
+        {/* --- This top section is identical to your original code --- */}
         <div className="w-fit bg-[#FFDBA0] rounded-[100px] px-[46px] py-[2px]">
           <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
             Slik fungerer det
@@ -253,78 +291,50 @@ const HowItWorks = (): JSX.Element => {
           Her finner du svar på de vanligste spørsmålene knyttet til vår
           tjeneste.
         </p>
+
+        {/* --- FAQ Accordion Section --- */}
         <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
           <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />
           <div className="flex flex-col max-w-[670px] w-full gap-5">
-            <div className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hva koster det å bruke Tak24?
-                </p>
-                <Image
-                  src="/images/minus.svg"
-                  alt="Minus"
-                  width={24}
-                  height={24}
-                />
+            {faqData.map((item, index) => (
+              <div
+                key={index}
+                className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2"
+              >
+                <div
+                  className="flex flex-row justify-between items-center cursor-pointer"
+                  onClick={() => handleToggle(index)}
+                >
+                  <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
+                    {item.question}
+                  </p>
+                  <Image
+                    src={
+                      openIndex === index
+                        ? "/images/minus.svg"
+                        : "/images/plus.svg"
+                    }
+                    alt={openIndex === index ? "Minus" : "Plus"}
+                    width={24}
+                    height={24}
+                    className="transition-transform duration-300"
+                    style={{
+                      transform:
+                        openIndex === index ? "rotate(180deg)" : "rotate(0deg)",
+                    }}
+                  />
+                </div>
+                {/* The answer container with smooth transition */}
+                <div
+                  className="overflow-hidden transition-all duration-500 ease-in-out"
+                  style={{ maxHeight: openIndex === index ? "200px" : "0px" }}
+                >
+                  <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-primary pt-2">
+                    {item.answer}
+                  </p>
+                </div>
               </div>
-              <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-primary">
-                Det er helt gratis og uforpliktende å bruke Tak24. Du betaler
-                ingenting for å motta tilbud fra godkjente taktekkere.
-              </p>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvordan velger dere hvilke taktekkere jeg får tilbud fra?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Er taktekkerne kvalitetssikret?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hva skjer etter at jeg har sendt inn skjemaet?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Er jeg forpliktet til å takke ja til et tilbud?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

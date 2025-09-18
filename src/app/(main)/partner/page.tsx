@@ -1,10 +1,42 @@
-import React from "react";
+"use client";
+
+import React, { useState } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/app/components/breadcrumb";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
+const partnerFaqData = [
+  {
+    question: "Hvilke typer jobber får jeg?",
+    answer: "Alt fra små reparasjoner til komplette takprosjekter. Vi sender både mindre oppdrag og større prosjekter, slik at du kan fylle kapasiteten din jevnt gjennom året."
+  },
+  {
+    question: "Hvordan fordeles leads?",
+    answer: "Leads fordeles basert på geografi og kapasitet. Vi sørger for at du kun mottar relevante oppdrag i ditt område, og at fordelingen skjer rettferdig mellom partnerne."
+  },
+  {
+    question: "Hvor mange leads kan jeg få?",
+    answer: "Antallet varierer etter etterspørsel i ditt område og hvor mange partnere vi har der. Målet vårt er at du skal få en jevn strøm av kvalifiserte leads, med høy sannsynlighet for konvertering."
+  },
+  {
+    question: "Hvordan betaler jeg?",
+    answer: "Du betaler ingenting før jobben er fakturert til kunden. Når prosjektet er gjennomført og faktura sendt, betaler du en avtalt provisjon til Tak24."
+  },
+  {
+    question: "Kan jeg pause eller stoppe samarbeidet?",
+    answer: "Ja, du kan når som helst velge å pause eller avslutte samarbeidet. Vi har ingen lange bindingstider – du har full fleksibilitet."
+  }
+];
+
 const PartnerPage = (): JSX.Element => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0); // First item is open by default
+
+  const handleToggle = (index: number) => {
+    // Set the new index, or null if the same one is clicked again (to close it)
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   const breadcrumbItems = [
     { label: "Tak24", href: "/" },
     { label: "Partnere", href: "/partner" },
@@ -341,93 +373,59 @@ const PartnerPage = (): JSX.Element => {
       </div>
 
       {/* Section 6 */}
-      <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-11 mb-[131px]">
-        <div className="w-fit bg-[#FFDBA0] rounded-[100px] px-[46px] py-[2px]">
-          <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
-            Partnere
-          </label>
-        </div>
-        <div className="mt-4 max-w-[440px] flex flex-col gap-2">
-          <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-primary">
-            Ofte stilte spørsmål & svar
-          </p>
-        </div>
-        <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626]">
-          Her finner du svar på noen av de vanligste spørsmålene om vår
-          tjeneste.
+    <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-11 mb-[131px]">
+      {/* --- This top section is identical to your original code --- */}
+      <div className="w-fit bg-[#FFDBA0] rounded-[100px] px-[46px] py-[2px]">
+        <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
+          Partnere
+        </label>
+      </div>
+      <div className="mt-4 max-w-[440px] flex flex-col gap-2">
+        <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-primary">
+          Ofte stilte spørsmål & svar
         </p>
-        <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
-          <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />
-          <div className="flex flex-col max-w-[670px] w-full gap-5">
-            <div className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
+      </div>
+      <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626]">
+        Her finner du svar på noen av de vanligste spørsmålene om vår tjeneste.
+      </p>
+
+      {/* --- FAQ Accordion Section --- */}
+      <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
+        <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />
+        <div className="flex flex-col max-w-[670px] w-full gap-5">
+          {partnerFaqData.map((item, index) => (
+            <div key={index} className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
+              <div
+                className="flex flex-row justify-between items-center cursor-pointer"
+                onClick={() => handleToggle(index)}
+              >
                 <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvilke typer jobber får jeg?
+                  {item.question}
                 </p>
                 <Image
-                  src="/images/minus.svg"
-                  alt="Minus"
+                  src={openIndex === index ? "/images/minus.svg" : "/images/plus.svg"}
+                  alt={openIndex === index ? "Minus" : "Plus"}
                   width={24}
                   height={24}
+                  className="transition-transform duration-300"
+                  style={{ transform: openIndex === index ? 'rotate(180deg)' : 'rotate(0deg)' }}
                 />
               </div>
-              <p>Alt fra små reparasjoner til komplette takprosjekter.</p>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvordan fordeles leads?
+              {/* The answer container with smooth transition */}
+              <div
+                className="overflow-hidden transition-all duration-500 ease-in-out"
+                style={{ maxHeight: openIndex === index ? '200px' : '0px' }}
+              >
+                {/* NOTE: Added classes here to match the style of other FAQ answers */}
+                <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-primary pt-2">
+                  {item.answer}
                 </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
               </div>
             </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvor mange leads kan jeg få?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvordan betaler jeg?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-            <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
-              <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Kan jeg pause eller stoppe samarbeidet?
-                </p>
-                <Image
-                  src="/images/plus.svg"
-                  alt="Plus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
+    </div>
     </>
   );
 };

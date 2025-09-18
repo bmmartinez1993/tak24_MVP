@@ -1,8 +1,95 @@
-import React from "react";
+"use client";
+
+import React, { useState } from 'react';
 import Image from "next/image";
 import Breadcrumb from "@/app/components/breadcrumb";
 
+const multiSectionFaqData = [
+  {
+    title: "Om Tak24",
+    items: [
+      {
+        question: "Hvordan fungerer Tak24?",
+        answer: "Du beskriver takjobben din, og vi kobler deg med opptil tre godkjente taktekkere i ditt område. De tar kontakt med deg for befaring og sender deg tilbud – helt gratis og uforpliktende."
+      },
+      {
+        question: "Er det gratis å bruke Tak24?",
+        answer: "Ja, Tak24 er helt gratis for deg som kunde. Det er taktekkeren som betaler for å være en del av plattformen."
+      },
+      {
+        question: "Hvem får jeg tilbud fra?",
+        answer: "Du får tilbud fra opptil tre forhåndsgodkjente taktekkere i ditt nærområde. Vi velger ut aktører basert på kapasitet, erfaring og geografi."
+      },
+      {
+        question: "Hvordan kvalitetssikrer dere taktekkere?",
+        answer: "Vi kontrollerer referanser, fagbrev, økonomi, nødvendige godkjenninger og forsikringer. Kun seriøse aktører som oppfyller våre krav får være med i nettverket."
+      },
+        {
+        question: "Hvordan vet jeg om en taktekker er pålitelig?",
+        answer: "Alle taktekkere hos Tak24 er forhåndsgodkjente. I tillegg kan du selv be om referanser og sjekke tidligere arbeid. På den måten får du både trygghet og kontroll før du velger leverandør."
+      }
+    ]
+  },
+  {
+    title: "Takprosjekt og tjenester",
+    items: [
+      {
+        question: "Hva slags takarbeid kan jeg få hjelp med?",
+        answer: "Vi formidler alt fra nytt tak og rehabilitering til etterisolering, takfornying, beslag, taksikring og blikkenslagerarbeid. Ingen jobber er for store eller små."
+      },
+      {
+        question: "Kan jeg bruke Tak24 for næringsbygg eller borettslag?",
+        answer: "Ja, vi hjelper både privatpersoner, borettslag, sameier og næringsbygg. Vi kobler deg med aktører som har erfaring med prosjekter i din kategori."
+      },
+      {
+        question: "Hvor raskt får jeg svar?",
+        answer: "Som regel tar det kort tid før de første taktekkerne tar kontakt. Ofte hører du fra dem innen 1–2 virkedager."
+      },
+      {
+        question: "Må jeg ta imot alle tilbudene?",
+        answer: "Nei, du velger helt selv om du vil gå videre med ett av tilbudene. Det er ingen forpliktelser."
+      }
+    ]
+  },
+    {
+    title: "Befaring og oppfølging",
+    items: [
+        {
+        question: "Er befaring inkludert?",
+        answer: "Ja, taktekkere som gir tilbud avtaler normalt en gratis befaring før de sender deg et pristilbud."
+        },
+        {
+        question: "Hvordan vet jeg at taktekkeren er seriøs?",
+        answer: "Vi slipper kun inn seriøse aktører på plattformen. Du kan være trygg på at taktekkeren har dokumentert erfaring, nødvendige godkjenninger og forsikringer."
+        },
+        {
+        question: "Hva skjer etter jeg har valgt taktekker?",
+        answer: "Når du har valgt en taktekker, avtaler dere tid for oppstart. All videre oppfølging, kontrakt og fakturering skjer direkte mellom deg og håndverkeren."
+        }
+    ]
+    },
+    {
+    title: "Trygghet og garanti",
+    items: [
+        {
+        question: "Er alle taktekkere forsikret?",
+        answer: "Ja, vi krever at alle samarbeidende taktekkere har gyldige forsikringer, slik at du som kunde er trygg dersom noe uforutsett skulle skje."
+        },
+        {
+        question: "Tilbyr Tak24 garanti?",
+        answer: "Selve garantien gis av taktekkeren som utfører arbeidet. Tak24 sørger for at du kun får tilbud fra seriøse aktører som stiller med garantier i tråd med norsk lovverk."
+        }
+    ]
+    }
+];
+
 const Faq = (): JSX.Element => {
+  const [openId, setOpenId] = useState<string | null>('0-0');
+
+  const handleToggle = (id: string) => {
+    setOpenId(openId === id ? null : id);
+  };
+
   const breadcrumbItems = [
     { label: "Tak24", href: "/" },
     { label: "FAQs", href: "/faq" },
@@ -29,229 +116,58 @@ const Faq = (): JSX.Element => {
       </div>
 
       {/* Section 2 */}
-      <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[84px] mb-[84px]">
-        <div className="flex flex-row justify-between items-start pb-[60px] border-b border-[#21242733]">
-          <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
-            Om Tak24
-          </h3>
-          <div className="flex flex-col w-[656px] gap-6">
-            <div className="pb-6 border-b-[2px] border-[#212427] flex flex-col gap-3">
-              <div className="flex flex-row justify-between items-center">
-                <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                  Hvordan fungerer Tak24?
-                </h5>
-                <Image
-                  src="/images/minus.svg"
-                  alt="Minus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
-                Du beskriver takjobben din, og vi kobler deg med opptil tre
-                godkjente taktekkere i ditt område. De tar kontakt med deg for
-                befaring og sender deg tilbud &ndash; helt gratis og
-                uforpliktende.
-              </p>
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Er det gratis å bruke Tak24?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Hvem får jeg tilbud fra?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Hvordan kvalitetssikrer dere taktekkere?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Hvordan vet jeg om en klinikk er pålitelig?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
+    <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[84px] mb-[84px]">
+      {multiSectionFaqData.map((section, sectionIndex) => {
+        // A unique key for the section
+        const sectionKey = `section-${sectionIndex}`;
+        return (
+          <div key={sectionKey} className="flex flex-row justify-between items-start py-[60px] border-b border-[#21242733]">
+            <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
+              {section.title}
+            </h3>
+            <div className="flex flex-col w-[656px] gap-6">
+              {section.items.map((item, itemIndex) => {
+                const itemId = `${sectionIndex}-${itemIndex}`;
+                const isOpen = openId === itemId;
+
+                return (
+                  <div 
+                    key={itemId}
+                    // This dynamically changes the border style to match your design for open/closed states
+                    className={`pb-6 ${isOpen ? 'border-b-[2px] border-[#212427]' : 'border-b border-[#DCDCD8]'}`}
+                  >
+                    <div 
+                      className="flex flex-row justify-between items-center cursor-pointer"
+                      onClick={() => handleToggle(itemId)}
+                    >
+                      <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
+                        {item.question}
+                      </h5>
+                      <Image
+                        src={isOpen ? "/images/minus.svg" : "/images/plus.svg"}
+                        alt={isOpen ? "Minus" : "Plus"}
+                        width={24}
+                        height={24}
+                        className="transition-transform duration-300"
+                        style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                      />
+                    </div>
+                    <div
+                      className="overflow-hidden transition-all duration-500 ease-in-out"
+                      style={{ maxHeight: isOpen ? '200px' : '0px' }}
+                    >
+                      <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary pt-3">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        </div>
-        <div className="flex flex-row justify-between items-start py-[60px] border-b border-[#21242733]">
-          <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
-            Takprosjekt og tjenester
-          </h3>
-          <div className="flex flex-col w-[656px] gap-6">
-            <div className="pb-6 border-b-[2px] border-[#212427] flex flex-col gap-3">
-              <div className="flex flex-row justify-between items-center">
-                <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                  Hva slags takarbeid kan jeg få hjelp med?
-                </h5>
-                <Image
-                  src="/images/minus.svg"
-                  alt="Minus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
-                Vi formidler alt fra nytt tak og rehabilitering til
-                etterisolering, takfornying, beslag, taksikring og
-                blikkenslagerarbeid. Ingenting er for stort eller lite.
-              </p>
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Kan jeg bruke Tak24 for næringsbygg eller borettslag?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Hvor raskt får jeg svar?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Må jeg ta imot alle tilbudene?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-row justify-between items-start py-[60px] border-b border-[#21242733]">
-          <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
-            Befaring og oppfølging
-          </h3>
-          <div className="flex flex-col w-[656px] gap-6">
-            <div className="pb-6 border-b-[2px] border-[#212427] flex flex-col gap-3">
-              <div className="flex flex-row justify-between items-center">
-                <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                  Er befaring inkludert?
-                </h5>
-                <Image
-                  src="/images/minus.svg"
-                  alt="Minus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
-                Ja, taktekkere som gir tilbud avtaler som regel en gratis
-                befaring før pristilbud gis.
-              </p>
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Hvordan vet jeg at taktekkeren er seriøs?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Hva skjer etter jeg har valgt taktekker?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-row justify-between items-start py-[60px] border-b border-[#21242733]">
-          <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
-            Trygghet og garanti
-          </h3>
-          <div className="flex flex-col w-[656px] gap-6">
-            <div className="pb-6 border-b-[2px] border-[#212427] flex flex-col gap-3">
-              <div className="flex flex-row justify-between items-center">
-                <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                  Hvordan fungerer Tak24?
-                </h5>
-                <Image
-                  src="/images/minus.svg"
-                  alt="Minus"
-                  width={24}
-                  height={24}
-                />
-              </div>
-              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
-                Ja, Klinikker.no er helt gratis for brukere som ønsker å finne
-                informasjon om behandlinger og klinikker. Enkelte klinikker kan
-                kreve betaling for konsultasjoner og tjenester.
-              </p>
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Er alle taktekkere forsikret?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-            <div className="pb-6 border-b border-[#DCDCD8] flex flex-row justify-between items-center">
-              <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
-                Tilbyr Tak24 garanti?
-              </h5>
-              <Image
-                src="/images/plus.svg"
-                alt="Minus"
-                width={24}
-                height={24}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+        );
+      })}
+    </div>
     </>
   );
 };
