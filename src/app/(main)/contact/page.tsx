@@ -1,31 +1,18 @@
 import React from "react";
 import Image from "next/image";
+import Breadcrumb from "@/app/components/breadcrumb";
 
 const Contact = (): JSX.Element => {
+  const breadcrumbItems = [
+    { label: "Tak24", href: "/" },
+    { label: "Kontakt", href: "/contact" },
+  ];
+
   return (
     <>
       {/* Breadcucumber */}
       <div className="max-w-[1250px] mx-auto px-8 mt-[19px] flex flex-row gap-2">
-        <div className="flex flex-row gap-1">
-          <Image
-            src="/images/home_nav.svg"
-            alt="Home Navigator"
-            width={24}
-            height={24}
-          />
-          <label className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
-            Tak24
-          </label>
-        </div>
-        <Image
-          src="/images/right_nav.svg"
-          alt="Right Navigator"
-          width={24}
-          height={24}
-        />
-        <label className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
-          Kontakt
-        </label>
+        <Breadcrumb items={breadcrumbItems} />
       </div>
 
       {/* Section 1 */}
@@ -191,7 +178,7 @@ const Contact = (): JSX.Element => {
                 Tilgjengelig mandag &ndash; fredag, 09.00 &ndash; 18.00
               </p>
             </div>
-          </div>          
+          </div>
         </div>
       </div>
     </>

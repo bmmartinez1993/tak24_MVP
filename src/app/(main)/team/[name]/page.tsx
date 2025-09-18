@@ -2,6 +2,8 @@ export const dynamic = "force-dynamic";
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import Breadcrumb from "@/app/components/breadcrumb";
 
 export default async function TeamBioPage({
   params,
@@ -11,41 +13,19 @@ export default async function TeamBioPage({
   const { name } = await params;
   const decodedName = decodeURIComponent(name);
 
+  const breadcrumbItems = [
+    { label: "Tak24", href: "/" },
+    { label: "Team", href: "/team" },
+    { label: decodedName, href: `/team/${name}` },
+  ];
+
   return (
     <>
       {/* SubHeader */}
       <div className="h-[291px] bg-[#EDF0F3] pt-[19px]">
         {/* Breadcucumber */}
         <div className="max-w-[1250px] mx-auto px-8 flex flex-row gap-2">
-          <div className="flex flex-row gap-1">
-            <Image
-              src="/images/home_nav.svg"
-              alt="Home Navigator"
-              width={24}
-              height={24}
-            />
-            <label className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
-              Tak24
-            </label>
-          </div>
-          <Image
-            src="/images/right_nav.svg"
-            alt="Right Navigator"
-            width={24}
-            height={24}
-          />
-          <label className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
-            Team
-          </label>
-          <Image
-            src="/images/right_nav.svg"
-            alt="Right Navigator"
-            width={24}
-            height={24}
-          />
-          <label className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
-            {decodedName}
-          </label>
+          <Breadcrumb items={breadcrumbItems} />
         </div>
         {/* Bio */}
         <div className="max-w-[1170px] mx-auto mt-[119px] z-1">
@@ -75,27 +55,36 @@ export default async function TeamBioPage({
               </div>
               <div className="flex flex-row gap-[52px]">
                 <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427] max-w-[647px]">
-                  Daglig leder i Tak24, med bakgrunn fra digital markedsføring og teknologidrevne løsninger. Jobber med å utvikle systemer som gjør takmarkedet mer effektivt, oversiktlig og trygt for både kunder og partnere.
+                  Daglig leder i Tak24, med bakgrunn fra digital markedsføring
+                  og teknologidrevne løsninger. Jobber med å utvikle systemer
+                  som gjør takmarkedet mer effektivt, oversiktlig og trygt for
+                  både kunder og partnere.
                 </p>
                 <div className="flex flex-row gap-6">
-                  <Image
-                    src="/images/facebook-circle.svg"
-                    alt="Facebook"
-                    width={48}
-                    height={48}
-                  />
-                  <Image
-                    src="/images/linkedin-circle.svg"
-                    alt="linkedIn"
-                    width={48}
-                    height={48}
-                  />
-                  <Image
-                    src="/images/instagram-circle.svg"
-                    alt="Instagram"
-                    width={48}
-                    height={48}
-                  />
+                  <Link href="https://www.facebook.com" target="_blank">
+                    <Image
+                      src="/images/facebook-circle.svg"
+                      alt="Facebook"
+                      width={48}
+                      height={48}
+                    />{" "}
+                  </Link>
+                  <Link href="https://www.linkedin.com" target="_blank">
+                    <Image
+                      src="/images/linkedin-circle.svg"
+                      alt="linkedIn"
+                      width={48}
+                      height={48}
+                    />
+                  </Link>
+                  <Link href="https://www.instagram.com" target="_blank">
+                    <Image
+                      src="/images/instagram-circle.svg"
+                      alt="Instagram"
+                      width={48}
+                      height={48}
+                    />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -110,8 +99,17 @@ export default async function TeamBioPage({
           </h3>
           <div>
             <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
-              Med over 10 års erfaring innen digital markedsføring har han utviklet og ledet prosjekter som spenner fra strategisk merkevarebygging til automatiserte løsninger for leadgenerering og forretningsdrift. Han er kjent for å være teknologidrevet, analytisk og opptatt av å skape systemer som ikke bare fungerer &ndash; men som gir varige resultater. <br /> <br />
-              @I rollen som daglig leder i Tak24 har Haaverstad satt retning for et prosjekt som utfordrer en tradisjonell bransje. Ved å ta i bruk teknologi og datadrevne prosesser har han bidratt til å gjøre markedet mer gjennomsiktig, tryggere for kundene og mer lønnsomt for partnerne.
+              Med over 10 års erfaring innen digital markedsføring har han
+              utviklet og ledet prosjekter som spenner fra strategisk
+              merkevarebygging til automatiserte løsninger for leadgenerering og
+              forretningsdrift. Han er kjent for å være teknologidrevet,
+              analytisk og opptatt av å skape systemer som ikke bare fungerer
+              &ndash; men som gir varige resultater. <br /> <br />
+              @I rollen som daglig leder i Tak24 har Haaverstad satt retning for
+              et prosjekt som utfordrer en tradisjonell bransje. Ved å ta i bruk
+              teknologi og datadrevne prosesser har han bidratt til å gjøre
+              markedet mer gjennomsiktig, tryggere for kundene og mer lønnsomt
+              for partnerne.
             </p>
           </div>
         </div>
@@ -120,16 +118,28 @@ export default async function TeamBioPage({
             Kontaktinformasjon
           </h3>
           <div className="flex flex-col gap-[2px]">
-            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">Lokasjon</p>
-            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">Oslo, Norge</p>
+            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+              Lokasjon
+            </p>
+            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+              Oslo, Norge
+            </p>
           </div>
           <div className="flex flex-col gap-[2px]">
-            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">Epost</p>
-            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">jan@tak24.no</p>
+            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+              Epost
+            </p>
+            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+              jan@tak24.no
+            </p>
           </div>
           <div className="flex flex-col gap-[2px]">
-            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">Telefon</p>
-            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">+47 926 00 626</p>
+            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+              Telefon
+            </p>
+            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+              +47 926 00 626
+            </p>
           </div>
         </div>
       </div>
