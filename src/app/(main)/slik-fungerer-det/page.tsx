@@ -1,12 +1,13 @@
 import React from "react";
 import Image from "next/image";
-import Breadcrumb from '@/app/components/breadcrumb';
+import Link from "next/link";
+import Breadcrumb from "@/app/components/breadcrumb";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
-const Quality = (): JSX.Element => {
+const HowItWorks = (): JSX.Element => {
   const breadcrumbItems = [
-    { label: 'Tak24', href: '/' },
-    { label: 'Kvalitetssikring', href: '/quality' },
+    { label: "Tak24", href: "/" },
+    { label: "Slik fungerer det", href: "/slik-fungerer-det" },
   ];
 
   return (
@@ -20,38 +21,36 @@ const Quality = (): JSX.Element => {
       <div className="max-w-[1440px] mx-auto text-center px-4 mt-[60px]">
         <div className="max-w-[719px] mx-auto flex flex-col gap-2 items-center">
           <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-primary">
-            Kvalitetssikring
+            Slik fungerer Tak24
           </h1>
           <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-center text-primary">
-            Enkel og trygg vei til riktig taktekker
+            Enkel, trygg og gratis vei til riktig taktekker
           </h5>
           <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
-            For din trygghet samarbeider vi kun med taktekkere vi har
-            kontrollert. Vi sjekker økonomi, referanser og godkjenninger &ndash;
-            og følger opp jevnlig. Bare de som oppfyller våre krav får levere
-            tilbud via Tak24.
+            Vi gjør det lett å få hjelp med taket. Du beskriver jobben &ndash;
+            vi kobler deg med opptil tre kvalitetssikrede taktekkere som
+            konkurrerer om å gi deg det beste tilbudet.
           </p>
         </div>
       </div>
 
       {/* Section 2 */}
       <Image
-        src="/images/quality-assurance.png"
+        src="/images/how-it-works.png"
         alt="How it works"
         width={1070}
         height={447}
-        className="mx-auto mt-10"
+        className="mx-auto mt-[92px]"
       />
 
       {/* Section 3 */}
       <div className="flex flex-col max-w-[1170px] mx-auto justify-center items-center mt-[120px]">
         <div className="mt-9 flex flex-col gap-2">
           <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-primary">
-            Slik kvalitetssikrer vi våre taktekkere
+            Tre steg til et nytt tak
           </h2>
           <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-primary">
-            Vi stiller strenge krav til hvem som får være med &ndash; for at du
-            skal føle deg trygg hele veien.
+            Beskriv jobben &ndash; få tilbud &ndash; velg selv
           </p>
         </div>
         <div className="mt-[42px] flex flex-col gap-20 w-full timeline-container">
@@ -65,46 +64,52 @@ const Quality = (): JSX.Element => {
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
                   <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
-                    Referanser
+                    Beskriv takjobben du trenger hjelp til
                   </h3>
-                  <p className="font-inter font-regular text-[22px] leading-[28px] tracking-normal text-primary">
-                    Kontinuerlig oppfølging av kundetilfredshet
-                  </p>
                   <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
-                    Vi samler inn vurderinger fra tidligere kunder, og vurderer
-                    både kommunikasjon, pålitelighet og kvalitet på utført
-                    arbeid.
+                    Fyll ut et enkelt skjema med informasjon om taket ditt
+                    &ndash; det tar under 1 minutt.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold text-[16px] leading-[24px] tracking-normal text-primary">
-                      Kvalitetskontroll etter prosjekt
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">
+                        Forklar behovet ditt:
+                      </span>{" "}
+                      nytt tak, lekkasje, renovering eller annet
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold text-[16px] leading-[24px] tracking-normal text-primary">
-                      Kundevurderinger lagres og analyseres
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">
+                        Brukervennlig skjema:
+                      </span>{" "}
+                      ingen teknisk kunnskap nødvendig
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold text-[16px] leading-[24px] tracking-normal text-primary">
-                      Ingen betalt fortrinn &ndash; kun pålitelighet avgjør
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">
+                        Gratis og uforpliktende:
+                      </span>{" "}
+                      ingen kostnad eller binding
                     </p>
                   </div>
                 </div>
-                <div className="h-[24px]"></div>
-                <button className="w-fit rounded-lg border border-[#F4F4F4] px-5 py-4 bg-white">
-                  Få 3 tilbud
-                </button>
+                <Link href="/tilbud">
+                  <button className="w-fit rounded-lg border border-[#F4F4F4] px-5 py-4 bg-white hover:bg-gray-300">
+                    Få 3 tilbud
+                  </button>
+                </Link>
               </div>
             </div>
             <Image
-              src="/images/quality1.svg"
-              alt="Quality 1"
+              src="/images/how1.svg"
+              alt="How it works 1"
               width={400}
               height={400}
             />
@@ -119,44 +124,53 @@ const Quality = (): JSX.Element => {
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
                   <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
-                    Økonomi
+                    Bli kontaktet av opptil 3 godkjente taktekkere
                   </h3>
-                  <p className="font-inter font-regular text-[22px] leading-[28px] tracking-normal text-primary">
-                    Solid drift gir trygghet for deg
-                  </p>
                   <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
-                    Vi kredittsjekker alle samarbeidspartnere via AAA-registeret (Dun & Bradstreet).<br/>Bare selskaper med B-rating eller bedre får levere tilbud gjennom Tak24.
+                    Vi matcher deg med taktekkere som har riktig erfaring og
+                    kapasitet i ditt område. De kontakter deg direkte for
+                    befaring.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold text-[16px] leading-[24px] tracking-normal text-primary">
-                      Løpende vurdering av soliditet og risiko
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">
+                        Kun forhåndsgodkjente taktekkere:
+                      </span>{" "}
+                      vi sjekker erfaring, referanser og godkjenninger
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold text-[16px] leading-[24px] tracking-normal text-primary">
-                      Ingen selskaper med betalingsanmerkninger
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">
+                        Direkte kontakt for befaring:
+                      </span>{" "}
+                      rask oppfølging og personlig kommunikasjon
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold text-[16px] leading-[24px] tracking-normal text-primary">
-                      Full transparens og trygghet for deg som kunde
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">
+                        Du slipper å lete selv:
+                      </span>{" "}
+                      vi gjør jobben for deg
                     </p>
                   </div>
                 </div>
-                <div className="h-[24px]"></div>
-                <button className="w-fit rounded-lg border border-[#F4F4F4] px-5 py-4 bg-white">
-                  Få 3 tilbud
-                </button>
+                <Link href="/tilbud">
+                  <button className="w-fit rounded-lg border border-[#F4F4F4] px-5 py-4 bg-white hover:bg-gray-300">
+                    Få 3 tilbud
+                  </button>
+                </Link>
               </div>
             </div>
             <Image
-              src="/images/quality2.svg"
-              alt="Quality 2"
+              src="/images/how2.svg"
+              alt="How it works 2"
               width={400}
               height={400}
             />
@@ -171,39 +185,46 @@ const Quality = (): JSX.Element => {
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
                   <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
-                    Godkjenninger
+                    Sammenlign tilbud &ndash; og velg det som passer best
                   </h3>
-                  <p className="font-inter font-regular text-[22px] leading-[28px] tracking-normal text-primary">
-                    Vi sjekker fagbrev og sertifiseringer
-                  </p>
                   <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
-                    Alle samarbeidspartnere må dokumentere relevante godkjenninger.
+                    Taktekkere konkurrerer om å vinne deg som kunde. Du
+                    sammenligner pris, erfaring og tilgjengelighet &ndash; og
+                    velger når du er klar.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
-                      Fagbrev / Mesterbrev i taktekking eller blikkenslager
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">
+                        Sammenlign pris og kvalitet:
+                      </span>{" "}
+                      få full oversikt før du bestemmer deg
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold text-[16px] leading-[24px] tracking-normal text-primary">
-                      Forsikringer (ansvar og yrkesskade)
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">
+                        Velg det beste tilbudet:
+                      </span>{" "}
+                      Velg den du liker best – eller takke nei til alle
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-              <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
-                    <p className="font-outfit font-semibold text-[16px] leading-[24px] tracking-normal text-primary">
-                      Sentral Godkjenning
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">Trygt og enkelt:</span> du
+                      beholder full kontroll hele veien
                     </p>
                   </div>
                 </div>
-                <div className="h-[24px]"></div>
-                <button className="w-fit rounded-lg border border-[#F4F4F4] px-5 py-4 bg-white">
-                  Få 3 tilbud
-                </button>
+                <Link href="/tilbud">
+                  <button className="w-fit rounded-lg border border-[#F4F4F4] px-5 py-4 bg-white hover:bg-gray-300">
+                    Få 3 tilbud
+                  </button>
+                </Link>
               </div>
             </div>
             <Image
@@ -220,7 +241,7 @@ const Quality = (): JSX.Element => {
       <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[148px] mb-[93px]">
         <div className="w-fit bg-[#FFDBA0] rounded-[100px] px-[46px] py-[2px]">
           <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
-            Kvalitetssikring
+            Slik fungerer det
           </label>
         </div>
         <div className="mt-4 max-w-[440px] flex flex-col gap-2">
@@ -229,7 +250,8 @@ const Quality = (): JSX.Element => {
           </p>
         </div>
         <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626]">
-          Her finner du svar på de vanligste spørsmålene knyttet til kvalitetssikring.
+          Her finner du svar på de vanligste spørsmålene knyttet til vår
+          tjeneste.
         </p>
         <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
           <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />
@@ -237,7 +259,7 @@ const Quality = (): JSX.Element => {
             <div className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
                 <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvordan velger Tak24 hvilke taktekkere som får være med?
+                  Hva koster det å bruke Tak24?
                 </p>
                 <Image
                   src="/images/minus.svg"
@@ -247,13 +269,14 @@ const Quality = (): JSX.Element => {
                 />
               </div>
               <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-primary">
-                Vi gjør en grundig sjekk av hver enkelt bedrift før samarbeid. Det inkluderer referanser, økonomi, fagbrev, godkjenninger og forsikringer.
+                Det er helt gratis og uforpliktende å bruke Tak24. Du betaler
+                ingenting for å motta tilbud fra godkjente taktekkere.
               </p>
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
                 <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hva betyr det at en taktekker er &quot;forhåndsgodkjent&quot;?
+                  Hvordan velger dere hvilke taktekkere jeg får tilbud fra?
                 </p>
                 <Image
                   src="/images/plus.svg"
@@ -266,7 +289,7 @@ const Quality = (): JSX.Element => {
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
                 <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Kan en taktekker miste godkjenningen hos dere?
+                  Er taktekkerne kvalitetssikret?
                 </p>
                 <Image
                   src="/images/plus.svg"
@@ -279,7 +302,7 @@ const Quality = (): JSX.Element => {
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
                 <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Hvilke godkjenninger ser dere etter?
+                  Hva skjer etter at jeg har sendt inn skjemaet?
                 </p>
                 <Image
                   src="/images/plus.svg"
@@ -292,7 +315,7 @@ const Quality = (): JSX.Element => {
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
                 <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
-                  Er det trygt å bruke taktekkere via Tak24?
+                  Er jeg forpliktet til å takke ja til et tilbud?
                 </p>
                 <Image
                   src="/images/plus.svg"
@@ -309,6 +332,6 @@ const Quality = (): JSX.Element => {
   );
 };
 
-export default function QualityAssurance() {
-  return <Quality />;
+export default function HowItWork() {
+  return <HowItWorks />;
 }

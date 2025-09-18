@@ -33,7 +33,7 @@ const QuotePage = (): JSX.Element => {
     e.preventDefault();
     // Here you would typically send the formData to your API
     console.log("Form Data Submitted:", formData);
-    router.push("/thankyou-client");
+    router.push("/bekreftelse");
   };
 
   return (
@@ -76,7 +76,7 @@ const QuotePage = (): JSX.Element => {
               onChange={handleChange}
             />
             <p className="font-outfit font-regular text-[14px] leading-[22px] tracking-normal text-[#999999]">Trykk neste for å gå videre</p>
-            <button type="button" onClick={handleNext} className="py-4 max-w-[152px] rounded-lg bg-highlight text-white">
+            <button type="button" onClick={handleNext} className="py-4 max-w-[152px] rounded-lg bg-highlight hover:bg-hover text-white">
               Neste
             </button>
           </div>
@@ -96,10 +96,10 @@ const QuotePage = (): JSX.Element => {
             </div>
             <p className="font-outfit font-regular text-[14px] leading-[22px] tracking-normal text-[#999999]">Trykk neste for å gå videre</p>
             <div className="flex flex-row justify-between">
-              <button type="button" onClick={handleBack} className="py-4 w-[152px] rounded-lg bg-[#212427] text-white">
+              <button type="button" onClick={handleBack} className="py-4 w-[152px] rounded-lg bg-[#212427] hover:bg-[#424548] text-white">
                 Tilbake
               </button>
-              <button type="button" onClick={handleNext} className="py-4 w-[152px] rounded-lg bg-highlight text-white">
+              <button type="button" onClick={handleNext} className="py-4 w-[152px] rounded-lg bg-highlight hover:bg-hover text-white">
                 Neste
               </button>
             </div>
@@ -121,7 +121,7 @@ const QuotePage = (): JSX.Element => {
             </div>
             <p className="font-outfit font-regular text-[14px] leading-[22px] tracking-normal text-primary">Gå videre for å godta <span className="underline">vilkår og personvern</span></p>
             <div className="flex flex-row gap-4 justify-between">
-              <button type="submit" className="py-4 w-full rounded-lg bg-highlight text-white">
+              <button type="submit" className="py-4 w-full rounded-lg bg-highlight hover:bg-hover text-white">
                 Kom i gang →
               </button>
             </div>

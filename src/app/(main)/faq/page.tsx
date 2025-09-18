@@ -34,7 +34,7 @@ const Faq = (): JSX.Element => {
           <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
             Om Tak24
           </h3>
-          <div className="flex flex-col max-w-[656px] gap-6">
+          <div className="flex flex-col w-[656px] gap-6">
             <div className="pb-6 border-b-[2px] border-[#212427] flex flex-col gap-3">
               <div className="flex flex-row justify-between items-center">
                 <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
@@ -104,7 +104,7 @@ const Faq = (): JSX.Element => {
           <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
             Takprosjekt og tjenester
           </h3>
-          <div className="flex flex-col max-w-[656px] gap-6">
+          <div className="flex flex-col w-[656px] gap-6">
             <div className="pb-6 border-b-[2px] border-[#212427] flex flex-col gap-3">
               <div className="flex flex-row justify-between items-center">
                 <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
@@ -162,7 +162,7 @@ const Faq = (): JSX.Element => {
           <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
             Befaring og oppfølging
           </h3>
-          <div className="flex flex-col max-w-[656px] gap-6">
+          <div className="flex flex-col w-[656px] gap-6">
             <div className="pb-6 border-b-[2px] border-[#212427] flex flex-col gap-3">
               <div className="flex flex-row justify-between items-center">
                 <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">
@@ -208,7 +208,7 @@ const Faq = (): JSX.Element => {
           <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
             Trygghet og garanti
           </h3>
-          <div className="flex flex-col max-w-[656px] gap-6">
+          <div className="flex flex-col w-[656px] gap-6">
             <div className="pb-6 border-b-[2px] border-[#212427] flex flex-col gap-3">
               <div className="flex flex-row justify-between items-center">
                 <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-primary">

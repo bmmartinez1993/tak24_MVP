@@ -9,20 +9,20 @@ const columns: NavColumn[] = [
   {
     title: "TAK24",
     items: [
-      { label: "Om oss", href: "/about" },
+      { label: "Om oss", href: "/om-oss" },
       { label: "Team", href: "/team" },
-      { label: "Kvalitetssikring", href: "/quality" },
-      { label: "Samarbeid", href: "#" },
+      { label: "Kvalitetssikring", href: "/kvalitetssikring" },
+      { label: "Samarbeid", href: "/partner" },
       { label: "Anmeldelser", href: "#" },
     ],
   },
   {
     title: "FINN HJELP",
     items: [
-      { label: "Slik fungerer det", href: "/how-it-works" },
+      { label: "Slik fungerer det", href: "/slik-fungerer-det" },
       { label: "Ofte stilte spørsmål", href: "/faq" },
-      { label: "Kontakt oss", href: "/contact" },
-      { label: "Få 3 tilbud", href: "/quote" },
+      { label: "Kontakt oss", href: "/kontakt" },
+      { label: "Få 3 tilbud", href: "/tilbud" },
     ],
   },
   {
@@ -126,11 +126,11 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-x-4 text-base font-outfit text-white">
-            <Link href="/policy" className="hover:underline">
+            <Link href="/vilkar-personvern" className="hover:underline">
               Personvernerklæring
             </Link>
             <span aria-hidden className="h-4 w-px bg-white/30"></span>
-            <Link href="/policy" className="hover:underline">
+            <Link href="/vilkar-personvern" className="hover:underline">
               Vilkår og betingelser
             </Link>
           </div>

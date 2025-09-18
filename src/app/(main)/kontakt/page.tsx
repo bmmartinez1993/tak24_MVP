@@ -5,7 +5,7 @@ import Breadcrumb from "@/app/components/breadcrumb";
 const Contact = (): JSX.Element => {
   const breadcrumbItems = [
     { label: "Tak24", href: "/" },
-    { label: "Kontakt", href: "/contact" },
+    { label: "Kontakt", href: "/kontakt" },
   ];
 
   return (
@@ -123,7 +123,7 @@ const Contact = (): JSX.Element => {
             </label>
           </div>
         </div>
-        <button className="py-4 rounded-lg bg-highlight w-full font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
+        <button className="py-4 rounded-lg bg-highlight hover:bg-hover w-full font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
           Send melding
         </button>
       </div>

@@ -10,6 +10,7 @@
   --primary: #212427;      /* Your existing green button color */
   --secondary: #212427;  
   --highlight: #12B981;    /* Your existing dark button color */
+  --hover: #2fd49b;
 }
 
 .ocean {
@@ -18,6 +19,7 @@
   --primary: #212427;      /* Your existing green button color */
   --secondary: #1F3B57;
   --highlight: #12B981;    /* Your existing dark button color */
+  --hover: #2fd49b;
 }
 
 .forest {
@@ -26,6 +28,7 @@
   --primary: #273F2F;      /* Your existing green button color */
   --secondary: #2F4636;
   --highlight: #133E23;    /* Your existing dark button color */
+  --hover: #1c5a31;
 }
 
 /* Base styles for HTML and body */

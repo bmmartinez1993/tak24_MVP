@@ -5,8 +5,8 @@ import Breadcrumb from '@/app/components/breadcrumb';
 const ThankYouPage = (): JSX.Element => {
   const breadcrumbItems = [
     { label: 'Tak24', href: '/' },
-    { label: 'Partnere', href: '/partners' },
-    { label: 'Bekreftelse', href: '/thankyou-partner' },    
+    { label: 'Partnere', href: '/partner' },
+    { label: 'Bekreftelse', href: '/partner/bekreftelse' },
   ];
 
   return (

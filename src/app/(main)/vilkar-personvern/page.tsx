@@ -4,7 +4,7 @@ import Breadcrumb from "@/app/components/breadcrumb";
 const Terms = (): JSX.Element => {
   const breadcrumbItems = [
     { label: "Tak24", href: "/" },
-    { label: "Vilkår & Personvern", href: "/policy" },
+    { label: "Vilkår & Personvern", href: "/vilkar-personvern" },
   ];
 
   return (

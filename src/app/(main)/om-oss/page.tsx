@@ -1,12 +1,13 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Breadcrumb from "@/app/components/breadcrumb";
 import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
 const AboutPage = (): JSX.Element => {
   const breadcrumbItems = [
     { label: "Tak24", href: "/" },
-    { label: "Om oss", href: "/about" },
+    { label: "Om oss", href: "/om-oss" },
   ];
 
   return (
@@ -29,9 +30,11 @@ const AboutPage = (): JSX.Element => {
             trygt og helt uforpliktende.
           </p>
         </div>
-        <button className="mt-8 rounded-lg px-5 py-4 bg-highlight font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
-          Start her
-        </button>
+        <Link href="/tilbud">
+          <button className="mt-8 rounded-lg px-5 py-4 bg-highlight hover:bg-hover font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
+            Start her
+          </button>
+        </Link>
       </div>
 
       {/* Section 2 */}
@@ -161,9 +164,11 @@ const AboutPage = (): JSX.Element => {
               &ndash; vi har kvalifiserte partnere i store deler av Norge.
             </p>
           </div>
-          <button className="w-fit bg-highlight rounded-lg px-5 py-4 font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
-            Les mer
-          </button>
+          <Link href="/slik-fungerer-det">
+            <button className="w-fit bg-highlight hover:bg-hover rounded-lg px-5 py-4 font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
+              Les mer
+            </button>
+          </Link>
         </div>
       </div>
 
@@ -329,9 +334,11 @@ const AboutPage = (): JSX.Element => {
       </div>
 
       <div className="flex flex-row justify-center items-center mb-[42px] pr-[38px]">
-        <button className="rounded-lg px-5 py-4 bg-highlight font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
-          Se alle
-        </button>
+        <Link href="/faq">
+          <button className="rounded-lg px-5 py-4 bg-highlight hover:bg-hover font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
+            Se alle
+          </button>
+        </Link>
       </div>
     </>
   );

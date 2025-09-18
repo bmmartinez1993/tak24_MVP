@@ -15,22 +15,22 @@ export default function Header() {
           <nav className="hidden md:flex items-center gap-5">
             {/* Navigation Links */}
             <Link
-              href="/how-it-works"
+              href="/slik-fungerer-det"
             >
               Slik fungerer det
             </Link>
             <Link
-              href="/quality"
+              href="/kvalitetssikring"
             >
               Kvalitetssikring
             </Link>
             <Link
-              href="/partners"
+              href="/partner"
             >
               Partner
             </Link>
             <Link
-              href="/about"
+              href="/om-oss"
             >
               Om oss
             </Link>
@@ -38,8 +38,8 @@ export default function Header() {
 
           {/* Right side group with CTA and Theme Selector */}
           <div className="flex items-center gap-2">
-            <Link href="/quote">
-              <button className="font-outfit font-regular text-base leading-5 tracking-normal px-5 py-3 text-white rounded-lg bg-highlight">
+            <Link href="/tilbud">
+              <button className="font-outfit font-regular text-base leading-5 tracking-normal px-5 py-3 text-white rounded-lg bg-highlight hover:bg-hover">
                 Få 3 tilbud
               </button>
             </Link>
