@@ -25,6 +25,13 @@ module.exports = {
         // Renamed for clarity
         'pulse-star': 'pulse-star 0.4s ease-in-out forwards',
       },
+      colors: {
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        primary: 'var(--primary)',
+        secondary: 'var(--secondary)',
+        highlight: 'var(--highlight)',
+      },      
       spacing: {},
     },
   },

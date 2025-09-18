@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { ThemeProvider } from "@/app/components/ThemeProvider";
+import ThemeSelector from "@/app/components/ThemeSelector";
 import "./styles/globals.css";
-import Header from "@/app/components/header";
-import Footer from "@/app/components/footer";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -27,13 +27,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="no">
+    <html lang="no" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-[#F5F6F7]`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-background`}
       >
-        <Header />
-        <div className="flex-grow">{children}</div>
-        <Footer />
+        <ThemeProvider
+          attribute="class"
+          enableSystem={false}
+          defaultTheme="light" // Set a default theme
+          themes={["light", "ocean", "forest"]} // List all available themes
+        >
+          {/* Main content area */}
+          <div className="flex-grow">{children}</div>
+          {/* Floating Theme Selector */}
+          <div className="fixed bottom-5 right-5 z-50">
+            <ThemeSelector />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

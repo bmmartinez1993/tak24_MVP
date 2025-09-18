@@ -13,16 +13,16 @@ const columns: NavColumn[] = [
       { label: "Team", href: "/team" },
       { label: "Kvalitetssikring", href: "/quality" },
       { label: "Samarbeid", href: "#" },
-      { label: "Anmeldelser", href: "#"},
+      { label: "Anmeldelser", href: "#" },
     ],
   },
   {
     title: "FINN HJELP",
     items: [
-      { label: "Slik fungerer det", href: "/howitworks" },
+      { label: "Slik fungerer det", href: "/how-it-works" },
       { label: "Ofte stilte spørsmål", href: "/faq" },
       { label: "Kontakt oss", href: "/contact" },
-      { label: "Få 3 tilbud", href: "#" },
+      { label: "Få 3 tilbud", href: "/quote" },
     ],
   },
   {
@@ -37,16 +37,28 @@ const columns: NavColumn[] = [
 ];
 
 const socials = [
-  { label: "Facebook", href: "#", src: "/images/facebook.svg" },
-  { label: "Instagram", href: "#", src: "/images/instagram.svg" },
-  { label: "LinkedIn", href: "#", src: "/images/linkedin.svg" },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com",
+    src: "/images/facebook.svg",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com",
+    src: "/images/instagram.svg",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com",
+    src: "/images/linkedin.svg",
+  },
 ];
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <div className="pt-20 pb-5 bg-[#212427] border border-[#F4F4F4]">
+    <div className="pt-20 pb-5 bg-foreground border border-[#F4F4F4]">
       <div className="max-w-[1170px] mx-auto flex flex-col gap-12 md:flex-row">
         {/* Left block */}
         <div className="flex-1">
@@ -65,7 +77,12 @@ export default function Footer() {
 
             <div className="flex flex-row gap-6">
               {socials.map((s) => (
-                <Link key={s.label} href={s.href} aria-label={s.label}>
+                <Link
+                  key={s.label}
+                  href={s.href}
+                  aria-label={s.label}
+                  target="_blank"
+                >
                   <Image src={s.src} alt={s.label} width={24} height={24} />
                 </Link>
               ))}

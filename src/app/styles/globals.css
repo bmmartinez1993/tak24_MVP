@@ -1,17 +1,43 @@
+/* ./src/app/styles/globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Default Theme: #F5F6F7 (Default/Light Gray) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F5F6F7; /* Equivalent to #F5F6F7 in HSL */
+  --foreground: #212427;
+  --primary: #212427;      /* Your existing green button color */
+  --secondary: #212427;  
+  --highlight: #12B981;    /* Your existing dark button color */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.ocean {
+  --background: #E5E9EF; /* Equivalent to #F5F6F7 in HSL */
+  --foreground: #212427;
+  --primary: #212427;      /* Your existing green button color */
+  --secondary: #1F3B57;
+  --highlight: #12B981;    /* Your existing dark button color */
+}
+
+.forest {
+  --background: #F0F1EB; /* Equivalent to #F5F6F7 in HSL */
+  --foreground: #1D2F23;
+  --primary: #273F2F;      /* Your existing green button color */
+  --secondary: #2F4636;
+  --highlight: #133E23;    /* Your existing dark button color */
+}
+
+/* Base styles for HTML and body */
+html {
+  font-family: var(--font-geist-sans);
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Inter font */
@@ -102,7 +128,7 @@
 
 @font-face {
   font-family: "Playfair";
-  src: url("/fonts/Playfair-black.ttf") format("truetype");
+  src: url("/fonts/Playfair-extrabold.ttf") format("truetype");
   font-weight: 800;
   font-style: normal;
 }
@@ -119,12 +145,6 @@
   src: url("/fonts/Helvetica-bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
-}
-
-body {
-  /* color: var(--foreground); */
-  /* background: var(--background); */
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 .timeline-container {
