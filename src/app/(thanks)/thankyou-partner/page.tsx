@@ -96,8 +96,8 @@ const ThankYouPage = (): JSX.Element => {
           <div className="flex flex-col justify-between flex-1 px-5 py-10 rounded-[16px] border border-[#F4F4F4] bg-white">
             <div className="flex flex-col items-center gap-8">
               <Image
-                src="/images/guard.svg"
-                alt="Guard"
+                src="/images/shield.svg"
+                alt="Shield"
                 width={60}
                 height={60}
               />

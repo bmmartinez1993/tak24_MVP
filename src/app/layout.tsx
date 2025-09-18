@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./styles/globals.css";
-import Header from "@/app/components/header";
-import Footer from "@/app/components/footer";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -31,9 +29,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-[#F5F6F7]`}
       >
-        <Header />
         <div className="flex-grow">{children}</div>
-        <Footer />
       </body>
     </html>
   );
