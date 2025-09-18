@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import Breadcrumb from "@/app/components/breadcrumb";
+import Breadcrumb from "@/app/components/BreadCrumb";
 
 const Contact = (): JSX.Element => {
   const breadcrumbItems = [
@@ -18,10 +18,10 @@ const Contact = (): JSX.Element => {
       {/* Section 1 */}
       <div className="max-w-[1440px] mx-auto text-center px-4 mt-[60px]">
         <div className="max-w-[605px] mx-auto flex flex-col gap-2 items-center">
-          <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-[#212427]">
+          <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-primary">
             Kontakt oss
           </h1>
-          <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+          <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
             Trenger du mer informasjon eller ønsker du å komme i dialog med oss?
             Kontakt oss &ndash; vi hjelper både kunder og samarbeidspartnere.
           </p>
@@ -34,7 +34,7 @@ const Contact = (): JSX.Element => {
           <div className="flex flex-col gap-[6px]">
             <label
               htmlFor="full-name"
-              className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]"
+              className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary"
             >
               Fullt navn
             </label>
@@ -42,13 +42,13 @@ const Contact = (): JSX.Element => {
               name="full-name"
               placeholder="Skriv inn fullt navn"
               className="block w-full px-4 py-[14px] border border-[#F4F4F4] rounded-lg placeholder-[#21242780]
-                   focus:outline-none focus:border-[#212427] transition-colors font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]"
+                   focus:outline-none focus:border-[#212427] transition-colors font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary"
             />
           </div>
           <div className="flex flex-col gap-[6px]">
             <label
               htmlFor="email"
-              className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]"
+              className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary"
             >
               E-post
             </label>
@@ -56,13 +56,13 @@ const Contact = (): JSX.Element => {
               name="email"
               placeholder="Skriv inn e-postadresse"
               className="block w-full px-4 py-[14px] border border-[#F4F4F4] rounded-lg placeholder-[#21242780]
-                   focus:outline-none focus:border-[#212427] transition-colors font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]"
+                   focus:outline-none focus:border-[#212427] transition-colors font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary"
             />
           </div>
           <div className="flex flex-col gap-[6px]">
             <label
               htmlFor="reason"
-              className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]"
+              className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary"
             >
               Velg årsak
             </label>
@@ -70,7 +70,7 @@ const Contact = (): JSX.Element => {
               <select
                 name="reason"
                 className="block w-full px-4 py-[14px] border border-[#F4F4F4] rounded-lg
-                   focus:outline-none focus:border-[#212427] transition-colors font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427] appearance-none pr-10"
+                   focus:outline-none focus:border-[#212427] transition-colors font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary appearance-none pr-10"
               >
                 <option key="" value="">
                   Velg en
@@ -95,7 +95,7 @@ const Contact = (): JSX.Element => {
           <div className="flex flex-col gap-[6px]">
             <label
               htmlFor="message"
-              className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]"
+              className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary"
             >
               Melding
             </label>
@@ -104,7 +104,7 @@ const Contact = (): JSX.Element => {
               rows={4}
               placeholder="Fortell oss om dine behov, f.eks. be om et møte …"
               className="block w-full px-4 py-[14px] border border-[#F4F4F4] rounded-lg placeholder-[#21242780]
-                   focus:outline-none focus:border-[#212427] transition-colors font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]"
+                   focus:outline-none focus:border-[#212427] transition-colors font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary"
             />
           </div>
           <div className="flex items-center">
@@ -115,7 +115,7 @@ const Contact = (): JSX.Element => {
             />
             <label
               htmlFor="checkbox"
-              className="ml-3 block font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]"
+              className="ml-3 block font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary"
             >
               Vi respekterer ditt personvern. Din informasjon vil kun bli brukt
               for å bistå med din henvendelse. Vi deler aldri dine opplysninger
@@ -123,7 +123,7 @@ const Contact = (): JSX.Element => {
             </label>
           </div>
         </div>
-        <button className="py-4 rounded-lg bg-[#12B981] w-full font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
+        <button className="py-4 rounded-lg bg-highlight w-full font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
           Send melding
         </button>
       </div>
@@ -131,50 +131,50 @@ const Contact = (): JSX.Element => {
       {/* Section 3 */}
       <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[120px] mb-[171px] gap-11">
         <div className="flex flex-col gap-2 justify-center items-center">
-          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-[#212427]">
+          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-primary">
             Trenger du hjelp?
           </h2>
-          <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+          <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
             Ta kontakt gjennom en av følgende måter. Vårt team er klare til å
             hjelpe!
           </p>
         </div>
         <div className="flex flex-row w-full gap-6">
           <div className="flex flex-col flex-1 gap-6 px-5 py-[42.5px] rounded-[16px] border border-[#F4F4F4] bg-white">
-            <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-[#212427]">
+            <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-primary">
               Telefon
             </h4>
             <div className="flex flex-col gap-3">
-              <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+              <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-primary">
                 +47 926 00 626
               </p>
-              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                 Alltid tilgjengelig
               </p>
             </div>
           </div>
           <div className="flex flex-col flex-1 gap-6 px-5 py-[42.5px] rounded-[16px] border border-[#F4F4F4] bg-white">
-            <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-[#212427]">
+            <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-primary">
               Epost
             </h4>
             <div className="flex flex-col gap-3">
-              <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+              <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-primary">
                 post@tak24.no
               </p>
-              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                 Vi svarer vanligvis innen 24 timer
               </p>
             </div>
           </div>
           <div className="flex flex-col flex-1 gap-6 px-5 py-[42.5px] rounded-[16px] border border-[#F4F4F4] bg-white">
-            <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-[#212427]">
+            <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-primary">
               Kontor
             </h4>
             <div className="flex flex-col gap-3">
-              <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+              <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-primary">
                 Bygdøy Allé 111, Oslo
               </p>
-              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+              <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                 Tilgjengelig mandag &ndash; fredag, 09.00 &ndash; 18.00
               </p>
             </div>

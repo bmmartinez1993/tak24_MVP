@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Breadcrumb from "@/app/components/breadcrumb";
+import Breadcrumb from "@/app/components/BreadCrumb";
 
 export default async function TeamBioPage({
   params,
@@ -39,7 +39,7 @@ export default async function TeamBioPage({
             <div className="flex flex-col gap-[61px]">
               <div className="flex flex-col gap-[2px]">
                 <div className="flex flex-row gap-1">
-                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                     {decodedName}
                   </h3>
                   <Image
@@ -49,12 +49,12 @@ export default async function TeamBioPage({
                     height={24}
                   />
                 </div>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                   Eier / Daglig leder
                 </p>
               </div>
               <div className="flex flex-row gap-[52px]">
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427] max-w-[647px]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary max-w-[647px]">
                   Daglig leder i Tak24, med bakgrunn fra digital markedsføring
                   og teknologidrevne løsninger. Jobber med å utvikle systemer
                   som gjør takmarkedet mer effektivt, oversiktlig og trygt for
@@ -92,13 +92,13 @@ export default async function TeamBioPage({
         </div>
       </div>
 
-      <div className="bg-[#F5F6F7] pt-[187px] pb-[171px] max-w-[1170px] mx-auto flex flex-col gap-[60px]">
+      <div className="bg-background pt-[187px] pb-[171px] max-w-[1170px] mx-auto flex flex-col gap-[60px]">
         <div className="flex flex-col gap-4">
-          <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+          <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
             Om
           </h3>
           <div>
-            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
               Med over 10 års erfaring innen digital markedsføring har han
               utviklet og ledet prosjekter som spenner fra strategisk
               merkevarebygging til automatiserte løsninger for leadgenerering og
@@ -114,30 +114,30 @@ export default async function TeamBioPage({
           </div>
         </div>
         <div className="flex flex-col gap-4">
-          <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+          <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
             Kontaktinformasjon
           </h3>
           <div className="flex flex-col gap-[2px]">
-            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
               Lokasjon
             </p>
-            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-primary">
               Oslo, Norge
             </p>
           </div>
           <div className="flex flex-col gap-[2px]">
-            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
               Epost
             </p>
-            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-primary">
               jan@tak24.no
             </p>
           </div>
           <div className="flex flex-col gap-[2px]">
-            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
               Telefon
             </p>
-            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-semibold text-[18px] leading-[26px] tracking-normal text-primary">
               +47 926 00 626
             </p>
           </div>

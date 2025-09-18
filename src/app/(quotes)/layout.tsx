@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../styles/globals.css";
-import Header from "@/app/components/headerlogo";
+import Header from "@/app/components/HeaderLogo";
 
 const geistSans = localFont({
   src: "../fonts/GeistVF.woff",
@@ -27,7 +27,7 @@ export default function QuoteLayout({
 }>) {
   return (
     <main
-      className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-[#F5F6F7]`}
+      className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
     >
       <Header />
       <div className="flex-grow">{children}</div>

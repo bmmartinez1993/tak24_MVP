@@ -58,7 +58,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <div className="pt-20 pb-5 bg-[#212427] border border-[#F4F4F4]">
+    <div className="pt-20 pb-5 bg-foreground border border-[#F4F4F4]">
       <div className="max-w-[1170px] mx-auto flex flex-col gap-12 md:flex-row">
         {/* Left block */}
         <div className="flex-1">

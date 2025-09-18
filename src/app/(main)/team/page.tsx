@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Breadcrumb from '@/app/components/breadcrumb';
+import Breadcrumb from '@/app/components/BreadCrumb';
 
 const TeamPage = (): JSX.Element => {
   const breadcrumbItems = [
@@ -18,10 +18,10 @@ const TeamPage = (): JSX.Element => {
 
       {/* Section 1 */}
       <div className="max-w-[778px] mx-auto flex flex-col gap-2 items-center">
-        <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-[#212427] text-center">
+        <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-primary text-center">
           Møt teamet bak Tak24
         </h1>
-        <p className="font-outfit font-regular text-[16px] leading-6 tracking-normal text-[#212427] text-center">
+        <p className="font-outfit font-regular text-[16px] leading-6 tracking-normal text-primary text-center">
           Vårt team kombinerer solid erfaring fra takfaget med moderne teknologi og datadrevne prosesser. På den måten kan vi gi deg presise anbefalinger, sammenligne leverandører og sikre at hvert prosjekt møter de høyeste standardene for sikkerhet, profesjonalitet og fagkunnskap.
         </p>
       </div>
@@ -39,10 +39,10 @@ const TeamPage = (): JSX.Element => {
                 height={400}
               />
               <div className="px-5 py-4">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-primary">
                   Jan Haaverstad
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                   Daglig leder
                 </p>
               </div>
@@ -58,10 +58,10 @@ const TeamPage = (): JSX.Element => {
                 height={400}
               />
               <div className="px-5 py-4">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-primary">
                   Peder Ohr
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                   Key Account Manager
                 </p>
               </div>
@@ -77,10 +77,10 @@ const TeamPage = (): JSX.Element => {
                 height={400}
               />
               <div className="px-5 py-4">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-primary">
                   Jonas Eckhart
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                   Key Account Manager
                 </p>
               </div>
@@ -96,10 +96,10 @@ const TeamPage = (): JSX.Element => {
                 height={400}
               />
               <div className="px-5 py-4">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-primary">
                   Magnus Breili
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                   Takekspert / Skribent
                 </p>
               </div>
@@ -111,10 +111,10 @@ const TeamPage = (): JSX.Element => {
       {/* Section 3 */}
       <div className="flex flex-col justify-center items-center mt-[89px] mb-[152px]">
         <div className="max-w-[1170px] flex flex-col gap-2">
-          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-[#212427]">
+          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-primary">
             Hvorfor Tak24?
           </h2>
-          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-[#212427]">
+          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-primary">
             Vi vet at det kan være tidkrevende og risikabelt å velge håndverker. Derfor har vi laget en tjeneste som filtrerer ut useriøse aktører &ndash; og kun slipper gjennom de som leverer på kvalitet, økonomi og godkjenninger.
           </p>
         </div>
@@ -128,10 +128,10 @@ const TeamPage = (): JSX.Element => {
                 height={60}
               />
               <div className="flex flex-col gap-[11px]">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-primary">
                   Kvalitetssikrede taktekkere
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
                   Vi sjekker fagbrev, økonomi, referanser og godkjenninger
                   &ndash; kun seriøse aktører får være med.
                 </p>
@@ -147,10 +147,10 @@ const TeamPage = (): JSX.Element => {
                 height={60}
               />
               <div className="flex flex-col gap-[11px]">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-primary">
                   Trygg konkurranse
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
                   Opptil 3 taktekkere konkurrerer om oppdraget ditt. Du får
                   bedre pris &ndash; uten å gå på kompromiss med kvalitet.
                 </p>
@@ -166,10 +166,10 @@ const TeamPage = (): JSX.Element => {
                 height={60}
               />
               <div className="flex flex-col gap-[11px]">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-primary">
                   Full oversikt
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
                   Du mottar konkrete tilbud og kan sammenligne pris, erfaring og
                   tilgjengelighet &ndash; helt uforpliktende.
                 </p>

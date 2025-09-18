@@ -1,11 +1,12 @@
 import React from "react";
 import Image from "next/image";
-import Breadcrumb from '@/app/components/breadcrumb';
+import Breadcrumb from "@/app/components/BreadCrumb";
+import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
 const HowItWorks = (): JSX.Element => {
   const breadcrumbItems = [
-    { label: 'Tak24', href: '/' },
-    { label: 'Slik fungerer det', href: '/how-it-works' },
+    { label: "Tak24", href: "/" },
+    { label: "Slik fungerer det", href: "/how-it-works" },
   ];
 
   return (
@@ -18,13 +19,13 @@ const HowItWorks = (): JSX.Element => {
       {/* Section 1 */}
       <div className="max-w-[1440px] mx-auto text-center px-4 mt-[60px]">
         <div className="max-w-[719px] mx-auto flex flex-col gap-2 items-center">
-          <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-[#212427]">
+          <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-primary">
             Slik fungerer Tak24
           </h1>
-          <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-center text-[#212427]">
+          <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-center text-primary">
             Enkel, trygg og gratis vei til riktig taktekker
           </h5>
-          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
+          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
             Vi gjør det lett å få hjelp med taket. Du beskriver jobben &ndash;
             vi kobler deg med opptil tre kvalitetssikrede taktekkere som
             konkurrerer om å gi deg det beste tilbudet.
@@ -44,10 +45,10 @@ const HowItWorks = (): JSX.Element => {
       {/* Section 3 */}
       <div className="flex flex-col max-w-[1170px] mx-auto justify-center items-center mt-[120px]">
         <div className="mt-9 flex flex-col gap-2">
-          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-[#212427]">
+          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-primary">
             Tre steg til et nytt tak
           </h2>
-          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-[#212427]">
+          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-primary">
             Beskriv jobben &ndash; få tilbud &ndash; velg selv
           </p>
         </div>
@@ -55,29 +56,24 @@ const HowItWorks = (): JSX.Element => {
           <div className="flex flex-row items-center justify-between">
             <div className="flex flex-row items-start gap-[40px]">
               <div className="bg-[#F0F1EB] pr-[7px] timeline-number">
-                <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+                <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                   01
                 </h3>
               </div>
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
-                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                     Beskriv takjobben du trenger hjelp til
                   </h3>
-                  <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
+                  <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
                     Fyll ut et enkelt skjema med informasjon om taket ditt
                     &ndash; det tar under 1 minutt.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Forklar behovet ditt:
                       </span>{" "}
@@ -85,13 +81,8 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Brukervennlig skjema:
                       </span>{" "}
@@ -99,13 +90,8 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Gratis og uforpliktende:
                       </span>{" "}
@@ -128,28 +114,25 @@ const HowItWorks = (): JSX.Element => {
           <div className="flex flex-row items-center justify-between">
             <div className="flex flex-row items-start gap-[40px]">
               <div className="bg-[#F0F1EB] pr-[7px] timeline-number">
-                <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+                <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                   02
                 </h3>
               </div>
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
-                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                     Bli kontaktet av opptil 3 godkjente taktekkere
                   </h3>
-                  <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
-                    Vi matcher deg med taktekkere som har riktig erfaring og kapasitet i ditt område. De kontakter deg direkte for befaring.
+                  <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
+                    Vi matcher deg med taktekkere som har riktig erfaring og
+                    kapasitet i ditt område. De kontakter deg direkte for
+                    befaring.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Kun forhåndsgodkjente taktekkere:
                       </span>{" "}
@@ -157,13 +140,8 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Direkte kontakt for befaring:
                       </span>{" "}
@@ -171,13 +149,8 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Du slipper å lete selv:
                       </span>{" "}
@@ -200,28 +173,25 @@ const HowItWorks = (): JSX.Element => {
           <div className="flex flex-row items-center justify-between">
             <div className="flex flex-row items-start gap-[40px]">
               <div className="bg-[#F0F1EB] pr-[7px] timeline-number">
-                <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+                <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                   03
                 </h3>
               </div>
               <div className="flex flex-col gap-8 max-w-[480px]">
                 <div className="flex flex-col gap-3">
-                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+                  <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                     Sammenlign tilbud &ndash; og velg det som passer best
                   </h3>
-                  <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
-                    Taktekkere konkurrerer om å vinne deg som kunde. Du sammenligner pris, erfaring og tilgjengelighet &ndash; og velger når du er klar.
+                  <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
+                    Taktekkere konkurrerer om å vinne deg som kunde. Du
+                    sammenligner pris, erfaring og tilgjengelighet &ndash; og
+                    velger når du er klar.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Sammenlign pris og kvalitet:
                       </span>{" "}
@@ -229,13 +199,8 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Velg det beste tilbudet:
                       </span>{" "}
@@ -243,17 +208,10 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <Image
-                      src="/images/circle-fill.svg"
-                      alt="Circle"
-                      width={20}
-                      height={23}
-                    />
-                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-[#212427]">
-                      <span className="font-semibold">
-                        Trygt og enkelt:
-                      </span>{" "}
-                      du beholder full kontroll hele veien
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
+                      <span className="font-semibold">Trygt og enkelt:</span> du
+                      beholder full kontroll hele veien
                     </p>
                   </div>
                 </div>
@@ -268,7 +226,7 @@ const HowItWorks = (): JSX.Element => {
               width={400}
               height={400}
             />
-          </div>          
+          </div>
         </div>
       </div>
 
@@ -280,19 +238,20 @@ const HowItWorks = (): JSX.Element => {
           </label>
         </div>
         <div className="mt-4 max-w-[440px] flex flex-col gap-2">
-          <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-[#212427]">
+          <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-primary">
             Ofte stilte spørsmål & svar
           </p>
         </div>
         <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626]">
-          Her finner du svar på de vanligste spørsmålene knyttet til vår tjeneste.
+          Her finner du svar på de vanligste spørsmålene knyttet til vår
+          tjeneste.
         </p>
         <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
           <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />
           <div className="flex flex-col max-w-[670px] w-full gap-5">
             <div className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Hva koster det å bruke Tak24?
                 </p>
                 <Image
@@ -302,14 +261,14 @@ const HowItWorks = (): JSX.Element => {
                   height={24}
                 />
               </div>
-              <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-[#212427]">
+              <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-primary">
                 Det er helt gratis og uforpliktende å bruke Tak24. Du betaler
                 ingenting for å motta tilbud fra godkjente taktekkere.
               </p>
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Hvordan velger dere hvilke taktekkere jeg får tilbud fra?
                 </p>
                 <Image
@@ -322,7 +281,7 @@ const HowItWorks = (): JSX.Element => {
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Er taktekkerne kvalitetssikret?
                 </p>
                 <Image
@@ -335,7 +294,7 @@ const HowItWorks = (): JSX.Element => {
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Hva skjer etter at jeg har sendt inn skjemaet?
                 </p>
                 <Image
@@ -348,7 +307,7 @@ const HowItWorks = (): JSX.Element => {
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Er jeg forpliktet til å takke ja til et tilbud?
                 </p>
                 <Image

@@ -32,7 +32,7 @@ const Breadcrumb = ({ items }: BreadcrumbProps): JSX.Element => {
             
             {/* Render a link for all items except the very last one */}
             {index < items.length - 1 ? (
-              <Link href={item.href} className="flex flex-row items-center gap-1 font-outfit text-[16px] text-[#212427] hover:underline">
+              <Link href={item.href} className="flex flex-row items-center gap-1 font-outfit text-[16px] text-primary hover:underline">
                 {/* Special case for the "Home" icon */}
                 {index === 0 && (
                   <Image

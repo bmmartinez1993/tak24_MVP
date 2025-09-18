@@ -1,11 +1,12 @@
 import React from "react";
 import Image from "next/image";
-import Breadcrumb from '@/app/components/breadcrumb';
+import Breadcrumb from "@/app/components/BreadCrumb";
+import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
 const AboutPage = (): JSX.Element => {
   const breadcrumbItems = [
-    { label: 'Tak24', href: '/' },
-    { label: 'Om oss', href: '/about' },
+    { label: "Tak24", href: "/" },
+    { label: "Om oss", href: "/about" },
   ];
 
   return (
@@ -18,17 +19,17 @@ const AboutPage = (): JSX.Element => {
       {/* Section 1 */}
       <div className="max-w-[1440px] mx-auto text-center px-4 mt-[60px]">
         <div className="max-w-[752px] mx-auto flex flex-col gap-2 items-center">
-          <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-[#212427]">
+          <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-primary">
             Din trygghet &ndash; vårt ansvar
           </h1>
-          <p className="font-outfit font-regular text-[18px] leading-6 tracking-normal text-[#212427]">
+          <p className="font-outfit font-regular text-[18px] leading-6 tracking-normal text-primary">
             Tak24 er en uavhengig plattform som gjør det enkelt å finne seriøse
             og kvalitetssikrede taktekkere i hele Norge. Vi kobler huseiere,
             borettslag og bedrifter med profesjonelle aktører &ndash; raskt,
             trygt og helt uforpliktende.
           </p>
         </div>
-        <button className="mt-8 rounded-lg px-5 py-4 bg-[#212427] font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
+        <button className="mt-8 rounded-lg px-5 py-4 bg-highlight font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
           Start her
         </button>
       </div>
@@ -45,10 +46,10 @@ const AboutPage = (): JSX.Element => {
       {/* Section 3 */}
       <div className="flex flex-col justify-center items-center mt-[103px]">
         <div className="mt-9 max-w-[1170px] flex flex-col gap-2">
-          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-[#212427]">
+          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-primary">
             Hvorfor Tak24?
           </h2>
-          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-[#212427]">
+          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-primary">
             Vi vet at det kan være tidkrevende og risikabelt å velge håndverker.
             Derfor har vi laget en tjeneste som filtrerer ut useriøse aktører
             &ndash; og kun slipper gjennom de som leverer på kvalitet, økonomi
@@ -65,10 +66,10 @@ const AboutPage = (): JSX.Element => {
                 height={60}
               />
               <div className="flex flex-col gap-[11px]">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-secondary">
                   Kvalitetssikrede taktekkere
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-secondary">
                   Vi sjekker fagbrev, økonomi, referanser og godkjenninger
                   &ndash; kun seriøse aktører får være med.
                 </p>
@@ -84,10 +85,10 @@ const AboutPage = (): JSX.Element => {
                 height={60}
               />
               <div className="flex flex-col gap-[11px]">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-secondary">
                   Trygg konkurranse
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-secondary">
                   Opptil 3 taktekkere konkurrerer om oppdraget ditt. Du får
                   bedre pris &ndash; uten å gå på kompromiss med kvalitet.
                 </p>
@@ -103,10 +104,10 @@ const AboutPage = (): JSX.Element => {
                 height={60}
               />
               <div className="flex flex-col gap-[11px]">
-                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-[#212427]">
+                <h4 className="font-inter font-bold text-[24px] leading-[34px] tracking-normal text-center text-secondary">
                   Full oversikt
                 </h4>
-                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-[#212427]">
+                <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-secondary">
                   Du mottar konkrete tilbud og kan sammenligne pris, erfaring og
                   tilgjengelighet &ndash; helt uforpliktende.
                 </p>
@@ -119,12 +120,12 @@ const AboutPage = (): JSX.Element => {
       {/* Section 4 */}
       <div className="max-w-[1170px] mx-auto flex flex-row justify-between mt-32">
         <div className="max-w-[400px]">
-          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-[#212427]">
+          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-primary">
             En enklere vei til pålitelige taktekkere &ndash; over hele Norge
           </h2>
         </div>
         <div className="max-w-[622px]">
-          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
+          <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
             <span className="font-semibold">
               Tak24 ble etablert med ett mål:
             </span>{" "}
@@ -145,10 +146,10 @@ const AboutPage = (): JSX.Element => {
         <Image src="/images/about2.png" alt="House" width={470} height={496} />
         <div className="flex flex-col max-w-[598px] gap-8">
           <div className="flex flex-col gap-3">
-            <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-[#212427]">
+            <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-primary">
               Vår løsning
             </h2>
-            <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
               Via Tak24 blir du matchet med opptil tre forhåndsgodkjente
               taktekkere &ndash; basert på ditt prosjekt, geografisk område og
               type arbeid. Du slipper å lete, kontakte og følge opp &ndash; vi
@@ -160,7 +161,7 @@ const AboutPage = (): JSX.Element => {
               &ndash; vi har kvalifiserte partnere i store deler av Norge.
             </p>
           </div>
-          <button className="w-fit bg-[#212427] rounded-lg px-5 py-4 font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
+          <button className="w-fit bg-highlight rounded-lg px-5 py-4 font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
             Les mer
           </button>
         </div>
@@ -170,23 +171,19 @@ const AboutPage = (): JSX.Element => {
       <div className="flex flex-row justify-between items-center mt-[128px] max-w-[1170px] mx-auto">
         <div className="flex flex-col max-w-[598px] gap-8">
           <div className="flex flex-col gap-3">
-            <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-[#212427]">
+            <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
               Våre verdier
             </h3>
-            <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
+            <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
               Hos Tak24 jobber vi for å gjøre tak enklere å forstå &ndash; og
               tryggere å gjennomføre.
             </p>
           </div>
           <div className="flex flex-col gap-3">
             <div className="flex flex-row gap-2 items-start">
-              <Image
-                src="/images/circle-fill.svg"
-                alt="Circle"
-                width={20}
-                height={23}
-              />
-              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427] max-w-[400px]">
+              <CheckCircleIcon className="h-[20px] w-[23px] text-primary" />
+
+              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary max-w-[400px]">
                 <span className="font-semibold">Kvalitet først</span>
                 <br />
                 Vi samarbeider kun med taktekkere vi har kontrollert for
@@ -195,13 +192,9 @@ const AboutPage = (): JSX.Element => {
               </p>
             </div>
             <div className="flex flex-row gap-2 items-start">
-              <Image
-                src="/images/circle-fill.svg"
-                alt="Circle"
-                width={20}
-                height={23}
-              />
-              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427] max-w-[520px]">
+              <CheckCircleIcon className="h-[20px] w-[23px] text-primary" />
+
+              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary max-w-[520px]">
                 <span className="font-semibold">Uavhengighet</span>
                 <br />
                 Tak24 er nøytral og uavhengig. Vi løfter frem de beste
@@ -210,13 +203,9 @@ const AboutPage = (): JSX.Element => {
               </p>
             </div>
             <div className="flex flex-row gap-2 items-start">
-              <Image
-                src="/images/circle-fill.svg"
-                alt="Circle"
-                width={20}
-                height={23}
-              />
-              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427]">
+              <CheckCircleIcon className="h-[20px] w-[23px] text-primary" />
+
+              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
                 <span className="font-semibold">Forenkling:</span>
                 <br />
                 Takprosjekter kan virke komplekse. Vi gjør dem enklere &ndash;
@@ -226,13 +215,9 @@ const AboutPage = (): JSX.Element => {
               </p>
             </div>
             <div className="flex flex-row gap-2 items-start">
-              <Image
-                src="/images/circle-fill.svg"
-                alt="Circle"
-                width={20}
-                height={23}
-              />
-              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-[#212427] max-w-[520px]">
+              <CheckCircleIcon className="h-[20px] w-[23px] text-primary" />
+
+              <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary max-w-[520px]">
                 <span className="font-semibold">Effektivitet:</span>
                 <br />
                 Vi sparer deg for tid. I stedet for å lete blant tilfeldige
@@ -259,7 +244,7 @@ const AboutPage = (): JSX.Element => {
           </label>
         </div>
         <div className="mt-4 max-w-[440px] flex flex-col gap-2">
-          <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-[#212427]">
+          <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-primary">
             Ofte stilte spørsmål & svar
           </p>
         </div>
@@ -272,7 +257,7 @@ const AboutPage = (): JSX.Element => {
           <div className="flex flex-col max-w-[670px] w-full gap-5">
             <div className="pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Er Tak24 gratis å bruke?
                 </p>
                 <Image
@@ -282,14 +267,14 @@ const AboutPage = (): JSX.Element => {
                   height={24}
                 />
               </div>
-              <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-[#212427]">
+              <p className="font-inter font-regular text-[14px] leading-[22px] tracking-normal text-primary">
                 Ja, tjenesten er helt gratis og uforpliktende for deg som kunde.
                 Det er taktekkeren som betaler for å være en del av plattformen.
               </p>
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Hvem får jeg tilbud fra?
                 </p>
                 <Image
@@ -302,7 +287,7 @@ const AboutPage = (): JSX.Element => {
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Hvordan kvalitetssikrer dere taktekkere?
                 </p>
                 <Image
@@ -315,7 +300,7 @@ const AboutPage = (): JSX.Element => {
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Hvordan sikrer dere hvitt arbeid?
                 </p>
                 <Image
@@ -328,7 +313,7 @@ const AboutPage = (): JSX.Element => {
             </div>
             <div className="max-w-[670px] w-full pb-5 border-b border-[#E9E9E9] flex flex-col gap-2">
               <div className="flex flex-row justify-between items-center">
-                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-[#212427]">
+                <p className="font-inter font-bold text-[20px] leading-[32px] tracking-normal text-primary">
                   Hva skjer etter at jeg har sendt inn skjemaet?
                 </p>
                 <Image
@@ -344,7 +329,9 @@ const AboutPage = (): JSX.Element => {
       </div>
 
       <div className="flex flex-row justify-center items-center mb-[42px] pr-[38px]">
-        <button className="rounded-lg px-5 py-4 bg-[#212427] font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">Se alle</button>
+        <button className="rounded-lg px-5 py-4 bg-highlight font-outfit font-regular text-[16px] leading-[20px] tracking-normal text-white">
+          Se alle
+        </button>
       </div>
     </>
   );
