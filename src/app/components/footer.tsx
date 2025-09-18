@@ -20,7 +20,7 @@ const columns: NavColumn[] = [
     title: "FINN HJELP",
     items: [
       { label: "Slik fungerer det", href: "/howitworks" },
-      { label: "Ofte stilte spørsmål", href: "#" },
+      { label: "Ofte stilte spørsmål", href: "/faq" },
       { label: "Kontakt oss", href: "/contact" },
       { label: "Få 3 tilbud", href: "#" },
     ],
