@@ -1,30 +1,20 @@
-// Make sure this is a client component to use state and router
+// Make sure this is a client component
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, {useState, useEffect} from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
-// This interface defines the methods on the 'enterprise' object
-interface GReCaptchaEnterpriseMethods {
-  ready: (callback: () => void) => void;
-  execute: (siteKey: string, options: { action: string }) => Promise<string>;
-}
-
-// This declares the global 'grecaptcha' object on the window
-declare global {
-  interface Window {
-    grecaptcha: {
-      enterprise: GReCaptchaEnterpriseMethods;
-    };
-  }
-}
-
-const QuotePage = (): JSX.Element => {
+// The component containing the actual form logic
+const QuotePageForm = (): JSX.Element => {
   const router = useRouter();
+  // The hook from the reCAPTCHA library
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const [step, setStep] = useState(1);
-  const [isSubmitting, setIsSubmitting] = useState(false); // To prevent double clicks
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // State for form data, errors, and touched fields
   const [formData, setFormData] = useState({
     description: "",
     address: "",
@@ -34,7 +24,6 @@ const QuotePage = (): JSX.Element => {
     phone: "",
     company_website: "", // Honeypot field
   });
-
   const [errors, setErrors] = useState<Partial<typeof formData>>({});
   const [touched, setTouched] = useState<Partial<Record<keyof typeof formData, boolean>>>({});
 
@@ -77,48 +66,38 @@ const QuotePage = (): JSX.Element => {
   const handleNext = () => setStep((prev) => prev + 1);
   const handleBack = () => setStep((prev) => prev - 1);
 
+  // --- Submission Handler with reCAPTCHA ---
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return; // Prevent multiple submissions
-    setIsSubmitting(true);
-
-    if (typeof window.grecaptcha === 'undefined' || typeof window.grecaptcha.enterprise === 'undefined') {
-      console.error("reCAPTCHA script not loaded");
-      setIsSubmitting(false);
+    if (isSubmitting || !executeRecaptcha) {
       return;
     }
+    setIsSubmitting(true);
 
-    window.grecaptcha.enterprise.ready(async () => {
-      try {
-        const token = await window.grecaptcha.enterprise.execute(
-          process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!, 
-          { action: 'QUOTE_SUBMIT' } // Use a specific action name
-        );
-        
-        const submissionData = { ...formData, recaptchaToken: token };
+    try {
+      // Get the reCAPTCHA token
+      const token = await executeRecaptcha("quote_form_submit");
+      const submissionData = { ...formData, recaptchaToken: token };
 
-        // --- IMPORTANT: This now goes to YOUR backend API ---
-        const response = await fetch('/api/submit-quote', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(submissionData),
-        });
+      // Send data to your backend API for verification
+      const response = await fetch('/api/submit-quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(submissionData),
+      });
 
-        if (!response.ok) {
-          // Handle API errors (e.g., reCAPTCHA failed, validation failed)
-          const errorResult = await response.json();
-          console.error("Submission failed:", errorResult.message);
-          alert("An error occurred. Please try again."); // Replace with a better notification
-        } else {
-          // On successful API response, redirect
-          router.push("/bekreftelse");
-        }
-      } catch (error) {
-        console.error("reCAPTCHA execution or API call failed:", error);
-      } finally {
-        setIsSubmitting(false);
+      if (!response.ok) {
+        throw new Error((await response.json()).message || "Submission failed");
       }
-    });
+      
+      router.push("/bekreftelse");
+
+    } catch (error) {
+      console.error("Submission error:", error);
+      alert("En feil oppstod. Prøv igjen.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // --- Step Validity Checks ---
@@ -133,21 +112,20 @@ const QuotePage = (): JSX.Element => {
   const getInputClasses = (fieldName: keyof typeof formData, originalClasses: string) => {
     const baseClasses = originalClasses.replace(/border-\[\#F4F4F4\]/g, '').replace(/focus:border-\[\#212427\]/g, '');
     const hasError = touched[fieldName] && errors[fieldName];
-    return `${baseClasses} ${hasError ? 'border-[#E53935]' : 'border-[#F4F4F4]'} focus:border-secondary`;
+    return `${baseClasses} ${hasError ? 'border-[#E53935]' : 'border-[#F4F4F4]'} focus:border-[#00C389]`;
   };
 
   return (
     <>
-      {/* Section 1: Header */}
+      {/* Section 1: Header (Your original styles are preserved) */}
       <div className="max-w-[1440px] mx-auto text-center mt-[93px] px-4">
         <div className="max-w-[605px] mx-auto flex flex-col gap-2 items-center">
-          {/* Responsive Change -> Adjusted font size */}
           <h1 className="font-inter font-bold text-4xl lg:text-[52px] lg:leading-[62px] tracking-normal text-primary">
             Få 3 tilbud
           </h1>
           {step === 1 ? (
             <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
-              Beskriv prosjektet kort &ndash; vi matcher deg med opptil 3 forhåndskvalifiserte taktekkere som gir deg tilbud uten forpliktelser.
+              Beskriv prosjektet kort – vi matcher deg med opptil 3 forhåndskvalifiserte taktekkere som gir deg tilbud uten forpliktelser.
             </p>
           ) : step === 2 ? (
             <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
@@ -163,17 +141,16 @@ const QuotePage = (): JSX.Element => {
 
       <form onSubmit={handleSubmit} noValidate>
         <input type="text" name="company_website" value={formData.company_website} onChange={handleChange} className="hidden" tabIndex={-1} autoComplete="off" />
-
-        {/* Step 1: Description */}
+        
+        {/* Step 1: Description (Your original styles are preserved) */}
         {step === 1 && (
-          // Responsive Change -> Added padding
           <div className="flex flex-col max-w-[612px] mx-auto justify-center mt-11 gap-[7px] px-4">
             <label htmlFor="description" className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">Beskrivelse</label>
             <textarea
               name="description"
               rows={4}
               placeholder="Kort beskrivelse av prosjektet..."
-              className={getInputClasses("description", "block w-full px-4 py-[14px] border border-[#F4F4F4] rounded-lg")}
+              className={getInputClasses("description", "block w-full px-4 py-[14px] border border-[#F4F4F4] rounded-lg placeholder-[#21242780] focus:outline-none focus:border-[#212427] transition-colors")}
               value={formData.description}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -186,9 +163,8 @@ const QuotePage = (): JSX.Element => {
           </div>
         )}
 
-        {/* Step 2: Address */}
+        {/* Step 2: Address (Your original styles are preserved) */}
         {step === 2 && (
-          // Responsive Change -> Added padding
           <div className="flex flex-col max-w-[612px] mx-auto justify-center mt-11 gap-[10px] px-4">
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-[6px]">
@@ -209,9 +185,8 @@ const QuotePage = (): JSX.Element => {
           </div>
         )}
         
-        {/* Step 3: Contact Information */}
+        {/* Step 3: Contact Information (Your original styles are preserved) */}
         {step === 3 && (
-          // Responsive Change -> Added padding
           <div className="flex flex-col max-w-[612px] mx-auto justify-center mt-11 gap-[7px] px-4 pb-20">
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-[6px]">
@@ -243,4 +218,13 @@ const QuotePage = (): JSX.Element => {
   );
 };
 
-export default QuotePage;
+// The final exported component that wraps the form in the reCAPTCHA provider
+export default function QuotePage() {
+  return (
+    <GoogleReCaptchaProvider
+      reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY!}
+    >
+      <QuotePageForm />
+    </GoogleReCaptchaProvider>
+  );
+}
