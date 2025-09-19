@@ -25,15 +25,20 @@ const TeamPage = (): JSX.Element => {
           Møt teamet bak Tak24
         </h1>
         <p className="font-outfit font-regular text-[16px] leading-6 tracking-normal text-primary">
-          Vårt team kombinerer solid erfaring fra takfaget med moderne teknologi og datadrevne prosesser. På den måten kan vi gi deg presise anbefalinger, sammenligne leverandører og sikre at hvert prosjekt møter de høyeste standardene for sikkerhet, profesjonalitet og fagkunnskap.
+          Vårt team kombinerer solid erfaring fra takfaget med moderne teknologi
+          og datadrevne prosesser. På den måten kan vi gi deg presise
+          anbefalinger, sammenligne leverandører og sikre at hvert prosjekt
+          møter de høyeste standardene for sikkerhet, profesjonalitet og
+          fagkunnskap.
         </p>
       </div>
 
       {/* Section 2 - Team Grid (Now dynamic) */}
       <div className="mt-[63px] max-w-[765px] mx-auto flex flex-col gap-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-4 lg:px-0">
-          {teamData.map((member) => (
-            <Link href={`/team/${member.slug}`} key={member.slug}>
+          {teamData.map((member) => {
+            // This is the content for each card. We define it once to avoid repeating code.
+            const TeamMemberCard = (
               <div className="bg-white rounded-xl overflow-hidden">
                 <Image
                   className="w-full h-[270px] object-cover"
@@ -51,8 +56,20 @@ const TeamPage = (): JSX.Element => {
                   </p>
                 </div>
               </div>
-            </Link>
-          ))}
+            );
+
+            // If the member's name is "Jan Haaverstad", wrap the card in a Link.
+            if (member.name === "Jan Haaverstad") {
+              return (
+                <Link href={`/team/${member.slug}`} key={member.slug}>
+                  {TeamMemberCard}
+                </Link>
+              );
+            }
+
+            // Otherwise, just render the card inside a simple div.
+            return <div key={member.slug}>{TeamMemberCard}</div>;
+          })}
         </div>
       </div>
 
@@ -64,9 +81,9 @@ const TeamPage = (): JSX.Element => {
           </h2>
           <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
             Vi vet at det kan være tidkrevende og risikabelt å velge håndverker.
-            Derfor har vi laget en tjeneste som filtrerer ut useriøse aktører –
-            og kun slipper gjennom de som leverer på kvalitet, økonomi og
-            godkjenninger.
+            Derfor har vi laget en tjeneste som filtrerer ut useriøse aktører
+            &ndash; og kun slipper gjennom de som leverer på kvalitet, økonomi
+            og godkjenninger.
           </p>
         </div>
         {/* Responsive Change -> Stacks cards vertically on mobile */}
@@ -84,8 +101,8 @@ const TeamPage = (): JSX.Element => {
                   Kvalitetssikrede taktekkere
                 </h4>
                 <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
-                  Vi sjekker fagbrev, økonomi, referanser og godkjenninger – kun
-                  seriøse aktører får være med.
+                  Vi sjekker fagbrev, økonomi, referanser og godkjenninger
+                  &ndash; kun seriøse aktører får være med.
                 </p>
               </div>
             </div>
@@ -104,7 +121,7 @@ const TeamPage = (): JSX.Element => {
                 </h4>
                 <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
                   Opptil 3 taktekkere konkurrerer om oppdraget ditt. Du får
-                  bedre pris – uten å gå på kompromiss med kvalitet.
+                  bedre pris &ndash; uten å gå på kompromiss med kvalitet.
                 </p>
               </div>
             </div>
@@ -123,7 +140,7 @@ const TeamPage = (): JSX.Element => {
                 </h4>
                 <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
                   Du mottar konkrete tilbud og kan sammenligne pris, erfaring og
-                  tilgjengelighet – helt uforpliktende.
+                  tilgjengelighet &ndash; helt uforpliktende.
                 </p>
               </div>
             </div>

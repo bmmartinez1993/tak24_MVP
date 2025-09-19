@@ -4,19 +4,26 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
-// --- Main Component Wrapped in reCAPTCHA Provider ---
-const QuotePageWithRecaptcha = () => (
-  <GoogleReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}>
-    <QuotePage />
-  </GoogleReCaptchaProvider>
-);
+// This interface defines the methods on the 'enterprise' object
+interface GReCaptchaEnterpriseMethods {
+  ready: (callback: () => void) => void;
+  execute: (siteKey: string, options: { action: string }) => Promise<string>;
+}
+
+// This declares the global 'grecaptcha' object on the window
+declare global {
+  interface Window {
+    grecaptcha: {
+      enterprise: GReCaptchaEnterpriseMethods;
+    };
+  }
+}
 
 const QuotePage = (): JSX.Element => {
   const router = useRouter();
-  const { executeRecaptcha } = useGoogleReCaptcha();
   const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false); // To prevent double clicks
 
   const [formData, setFormData] = useState({
     description: "",
@@ -72,14 +79,46 @@ const QuotePage = (): JSX.Element => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!executeRecaptcha) {
-      console.error("reCAPTCHA not ready");
+    if (isSubmitting) return; // Prevent multiple submissions
+    setIsSubmitting(true);
+
+    if (typeof window.grecaptcha === 'undefined' || typeof window.grecaptcha.enterprise === 'undefined') {
+      console.error("reCAPTCHA script not loaded");
+      setIsSubmitting(false);
       return;
     }
-    const token = await executeRecaptcha("quote_form_submit");
-    const submissionData = { ...formData, recaptchaToken: token };
-    console.log("Form Data Submitted for API processing:", submissionData);
-    router.push("/bekreftelse");
+
+    window.grecaptcha.enterprise.ready(async () => {
+      try {
+        const token = await window.grecaptcha.enterprise.execute(
+          process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!, 
+          { action: 'QUOTE_SUBMIT' } // Use a specific action name
+        );
+        
+        const submissionData = { ...formData, recaptchaToken: token };
+
+        // --- IMPORTANT: This now goes to YOUR backend API ---
+        const response = await fetch('/api/submit-quote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(submissionData),
+        });
+
+        if (!response.ok) {
+          // Handle API errors (e.g., reCAPTCHA failed, validation failed)
+          const errorResult = await response.json();
+          console.error("Submission failed:", errorResult.message);
+          alert("An error occurred. Please try again."); // Replace with a better notification
+        } else {
+          // On successful API response, redirect
+          router.push("/bekreftelse");
+        }
+      } catch (error) {
+        console.error("reCAPTCHA execution or API call failed:", error);
+      } finally {
+        setIsSubmitting(false);
+      }
+    });
   };
 
   // --- Step Validity Checks ---
@@ -204,4 +243,4 @@ const QuotePage = (): JSX.Element => {
   );
 };
 
-export default QuotePageWithRecaptcha;
+export default QuotePage;

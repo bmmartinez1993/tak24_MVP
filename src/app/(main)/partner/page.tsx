@@ -358,26 +358,34 @@ const PartnerPage = (): JSX.Element => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Om tak24.no
-              </label>
-            </div>
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Kvalitetssikring
-              </label>
-            </div>
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Ofte stilte spørsmål
-              </label>
-            </div>
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Tak kalkulator
-              </label>
-            </div>
+            <Link href="https://tak24.no" target="_blank">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Om tak24.no
+                </label>
+              </div>
+            </Link>
+            <Link href="/kvalitetssikring">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Kvalitetssikring
+                </label>
+              </div>
+            </Link>
+            <Link href="/faq">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Ofte stilte spørsmål
+                </label>
+              </div>
+            </Link>
+            <Link href="https://tak-kalkulator.no" target="_blank">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Tak kalkulator
+                </label>
+              </div>
+            </Link>
           </div>
         </div>
         <Image
