@@ -9,37 +9,37 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Spam detected" }, { status: 400 });
   }
 
-  // --- Anti-Spam Check 2: reCAPTCHA Enterprise Assessment ---
-  const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID;
-  const apiKey = process.env.GOOGLE_CLOUD_API_KEY;
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-  
-  const assessmentUrl = `https://recaptchaenterprise.googleapis.com/v1/projects/${projectId}/assessments?key=${apiKey}`;
-
-  // This is the JSON body you mentioned
-  const assessmentRequest = {
-    event: {
-      token: recaptchaToken,
-      siteKey: siteKey,
-      expectedAction: "QUOTE_SUBMIT", // This should match the action from the frontend
-    },
-  };
+  // --- Anti-Spam Check 2: reCAPTCHA v3 Verification ---
+  const secretKey = process.env.RECAPTCHA_V3_SECRET_KEY;
+  // This is the correct verification URL for standard v3
+  const verificationUrl = `https://www.google.com/recaptcha/api/siteverify`;
 
   try {
-    const assessmentResponse = await fetch(assessmentUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(assessmentRequest),
+    const response = await fetch(verificationUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `secret=${secretKey}&response=${recaptchaToken}`,
     });
-
-    const assessmentResult = await assessmentResponse.json();
     
-    // Check if the assessment was successful and if the score is high enough
-    if (!assessmentResult.tokenProperties?.valid || assessmentResult.riskAnalysis?.score < 0.7) {
-      console.log("reCAPTCHA assessment failed. Score:", assessmentResult.riskAnalysis?.score);
+    const recaptchaResult = await response.json();
+
+    /**
+     * The reCAPTCHA result object looks like this:
+     * {
+     * "success": true|false,
+     * "challenge_ts": "2024-01-01T12:00:00Z",
+     * "hostname": "yourdomain.com",
+     * "score": 0.9,
+     * "action": "quote_form_submit"
+     * }
+     */
+
+    // Check if verification was successful and the score is above a threshold
+    if (!recaptchaResult.success || recaptchaResult.score < 0.5) {
+      console.log("reCAPTCHA check failed:", recaptchaResult);
       return NextResponse.json({ message: "reCAPTCHA verification failed." }, { status: 403 });
     }
-
+    
     // --- If all checks pass, proceed with your logic ---
     console.log("reCAPTCHA successful. Processing form data:", formData);
     // TODO: Add your logic to save the data to a database, send emails, etc.
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Submission successful" }, { status: 200 });
 
   } catch (error) {
-    console.error("Error creating reCAPTCHA assessment:", error);
+    console.error("reCAPTCHA verification error:", error);
     return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });
   }
 }
