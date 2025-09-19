@@ -58,15 +58,13 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <div className="pt-20 pb-5 bg-foreground border border-[#F4F4F4]">
+    <div className="pt-20 pb-5 px-5 xl:px-0 bg-foreground border border-[#F4F4F4]">
       <div className="max-w-[1170px] mx-auto flex flex-col gap-12 md:flex-row">
         {/* Left block */}
         <div className="flex-1">
-          <div className="max-w-[328px] flex flex-col gap-10">
+          <div className="md:max-w-[328px] flex flex-col gap-10">
             <div className="flex flex-col gap-6">
-              <p className="font-playfair font-black text-[38.54px] leading-normal tracking-[4%] text-white">
-                Tak24
-              </p>
+              <Image src="/images/logo_light.svg" alt="Logo" width={117} height={51} />
               <p className="font-outfit text-[16px] leading-[24px] text-white">
                 Tak24 er en gratis tjeneste for deg som skal bytte, rehabilitere
                 eller legge nytt tak. Vi matcher deg med kvalitetssikrede

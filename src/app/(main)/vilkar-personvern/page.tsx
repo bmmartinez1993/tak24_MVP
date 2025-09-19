@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import Breadcrumb from "@/app/components/breadcrumb";
 
 const Terms = (): JSX.Element => {
@@ -9,15 +10,16 @@ const Terms = (): JSX.Element => {
 
   return (
     <>
-      {/* Breadcucumber */}
-      <div className="max-w-[1250px] mx-auto px-8 mt-[19px] flex flex-row gap-2">
+      {/* Breadcrumb */}
+      <div className="max-w-[1250px] mx-auto px-4 sm:px-8 mt-[19px] flex flex-row gap-2">
         <Breadcrumb items={breadcrumbItems} />
       </div>
 
       {/* Section 1 */}
       <div className="max-w-[1440px] mx-auto text-center px-4 mt-[37px]">
         <div className="max-w-[612px] mx-auto flex flex-col gap-2 items-center">
-          <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-primary">
+          {/* Responsive Change -> Font size for mobile */}
+          <h1 className="font-inter font-bold text-4xl lg:text-[52px] lg:leading-[62px] tracking-normal text-primary">
             Vilkår og personvern
           </h1>
           <div className="flex flex-col gap-[22px]">
@@ -32,7 +34,8 @@ const Terms = (): JSX.Element => {
       </div>
 
       {/* Section 2 */}
-      <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[77px] mb-[98px]">
+      {/* Responsive Change -> Added horizontal padding */}
+      <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[77px] mb-[98px] px-4 sm:px-6">
         <div className="flex flex-col gap-8">
           <h3 className="font-inter font-bold text-[28px] leading-[36px] tracking-normal text-primary">
             Tjenestevilkår for sluttbrukere
@@ -47,12 +50,23 @@ const Terms = (): JSX.Element => {
               tjeneste som hjelper oppdragsgivere med å finne kvalifiserte
               taktekkere til takarbeid og relaterte prosjekter. Tjenesten
               benyttes via flere innganger:{" "}
-              <span className="underline">tak-kalkulator.no</span>,{" "}
-              <span className="underline">Tak24.no</span> og tilknyttede lokale
-              nettsider (for eksempel{" "}
-              <span className="underline">taktekkeroslo.no</span>). Ved å
-              registrere ditt prosjekt eller benytte tjenesten, aksepterer du de
-              til enhver tid gjeldende Vilkår. <br />
+              <Link target="_blank" href="https://tak-kalkulator.no">
+                <span className="underline hover:text-highlight">
+                  tak-kalkulator.no
+                </span>
+              </Link>
+              ,{" "}
+              <Link target="_blank" href="https://Tak24.no">
+                <span className="underline hover:text-highlight">Tak24.no</span>
+              </Link>{" "}
+              og tilknyttede lokale nettsider (for eksempel{" "}
+              <Link target="_blank" href="https://taktekkeroslo.no">
+                <span className="underline hover:text-highlight">
+                  taktekkeroslo.no
+                </span>
+              </Link>
+              . Ved å registrere ditt prosjekt eller benytte tjenesten,
+              aksepterer du de til enhver tid gjeldende Vilkår. <br />
               Ved vesentlige endringer av Vilkårene vil du motta varsel til din
               registrerte e-postadresse 30 dager før nye vilkår trer i kraft.
             </p>
@@ -225,8 +239,16 @@ const Terms = (): JSX.Element => {
               («Selskapet») samler inn og behandler personopplysninger om
               sluttbrukere, samt hvilke rettigheter du har. Tak24 AS er
               behandlingsansvarlig. Kontaktpunkt for personvern:{" "}
-              <span className="underline">privacy@tak24.no</span>. Klageorgan:
-              Datatilsynet (<span className="underline">datatilsynet.no</span>).
+              <span className="underline hover:text-highlight">
+                privacy@tak24.no
+              </span>
+              . Klageorgan: Datatilsynet (
+              <Link target="_blank" href="https://datatilsynet.no">
+                <span className="underline hover:text-highlight">
+                  datatilsynet.no
+                </span>
+              </Link>
+              ).
             </p>
           </div>
           <div className="flex flex-col gap-1">
@@ -301,7 +323,10 @@ const Terms = (): JSX.Element => {
               overføringsgrunnlag, for eksempel EUs standardkontraktbestemmelser
               (SCCs) og nødvendige tilleggs­tiltak. Informasjon om aktuelle
               overføringer kan fås ved henvendelse til{" "}
-              <span className="underline">personvern@tak24.no</span>.
+              <span className="underline hover:text-highlight">
+                personvern@tak24.no
+              </span>
+              .
             </p>
           </div>
           <div className="flex flex-col gap-1">
@@ -329,8 +354,11 @@ const Terms = (): JSX.Element => {
               kan klage til Datatilsynet dersom du mener at behandlingen er i
               strid med regelverket.
               <br />
-              Henvendelser om rettigheter rettes til personvern@tak24.no. Vi
-              besvarer normalt innen 30 dager.
+              Henvendelser om rettigheter rettes til{" "}
+              <span className="underline hover:text-highlight">
+                personvern@tak24.no
+              </span>
+              . Vi besvarer normalt innen 30 dager.
             </p>
           </div>
           <div className="flex flex-col gap-1">
@@ -374,10 +402,14 @@ const Terms = (): JSX.Element => {
               Behandlingsansvarlig: Tak24 AS
               <br />
               E&ndash;post (personvern):{" "}
-              <span className="underline">personvern@tak24.no</span>
+              <span className="underline hover:text-highlight">
+                personvern@tak24.no
+              </span>
               <br />
               Generell kontakt:{" "}
-              <span className="underline">kontakt@tak24.no</span>
+              <span className="underline hover:text-highlight">
+                kontakt@tak24.no
+              </span>
               <br />
               Postadresse: Haldo Kalvhåggåns veg 38, 7340 Oppdal
             </p>

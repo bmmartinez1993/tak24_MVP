@@ -35,10 +35,9 @@ const faqData = [
 ];
 
 const HowItWorks = (): JSX.Element => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0); // First item is open by default
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const handleToggle = (index: number) => {
-    // Set the new index, or null if the same one is clicked again (to close it)
     setOpenIndex(openIndex === index ? null : index);
   };
 
@@ -49,68 +48,71 @@ const HowItWorks = (): JSX.Element => {
 
   return (
     <>
-      {/* Breadcucumber */}
-      <div className="max-w-[1250px] mx-auto px-8 mt-[19px] flex flex-row gap-2">
+      {/* Breadcrumb */}
+      <div className="max-w-[1250px] mx-auto px-4 sm:px-8 mt-[19px] flex flex-row gap-2">
         <Breadcrumb items={breadcrumbItems} />
       </div>
 
       {/* Section 1 */}
       <div className="max-w-[1440px] mx-auto text-center px-4 mt-[60px]">
         <div className="max-w-[719px] mx-auto flex flex-col gap-2 items-center">
-          <h1 className="font-inter font-bold text-[52px] leading-[62px] tracking-normal text-primary">
+          <h1 className="font-inter font-bold text-4xl lg:text-[52px] lg:leading-[62px] tracking-normal text-primary">
             Slik fungerer Tak24
           </h1>
           <h5 className="font-inter font-bold text-[20px] leading-[28px] tracking-normal text-center text-primary">
             Enkel, trygg og gratis vei til riktig taktekker
           </h5>
           <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
-            Vi gjør det lett å få hjelp med taket. Du beskriver jobben &ndash;
-            vi kobler deg med opptil tre kvalitetssikrede taktekkere som
+            Vi gjør det lett å få hjelp med taket. Du beskriver jobben – vi
+            kobler deg med opptil tre kvalitetssikrede taktekkere som
             konkurrerer om å gi deg det beste tilbudet.
           </p>
         </div>
       </div>
 
       {/* Section 2 */}
-      <Image
-        src="/images/how-it-works.png"
-        alt="How it works"
-        width={1070}
-        height={447}
-        className="mx-auto mt-[92px]"
-      />
+      <div className="max-w-[1070px] mx-auto mt-[92px] px-4">
+        <Image
+          src="/images/how-it-works.png"
+          alt="How it works"
+          width={1070}
+          height={447}
+          className="w-full h-auto"
+        />
+      </div>
 
       {/* Section 3 */}
-      <div className="flex flex-col max-w-[1170px] mx-auto justify-center items-center mt-[120px]">
+      <div className="flex flex-col max-w-[1170px] mx-auto justify-center items-center mt-[120px] px-4">
         <div className="mt-9 flex flex-col gap-2">
-          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-primary">
+          <h2 className="font-inter font-bold text-3xl lg:text-[40px] lg:leading-[48px] tracking-normal text-center text-primary">
             Tre steg til et nytt tak
           </h2>
           <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-center text-primary">
-            Beskriv jobben &ndash; få tilbud &ndash; velg selv
+            Beskriv jobben – få tilbud – velg selv
           </p>
         </div>
-        <div className="mt-[42px] flex flex-col gap-20 w-full timeline-container">
-          <div className="flex flex-row items-center justify-between">
+        <div className="mt-[42px] flex flex-col gap-8 lg:gap-20 w-full timeline-container">
+          {/* Timeline Item 1 */}
+          <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-8">
             <div className="flex flex-row items-start gap-[40px]">
               <div className="bg-[#F0F1EB] pr-[7px] timeline-number">
                 <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                   01
                 </h3>
               </div>
-              <div className="flex flex-col gap-8 max-w-[480px]">
+              <div className="flex flex-col gap-8 w-full lg:max-w-[480px]">
                 <div className="flex flex-col gap-3">
                   <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                     Beskriv takjobben du trenger hjelp til
                   </h3>
                   <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
-                    Fyll ut et enkelt skjema med informasjon om taket ditt
-                    &ndash; det tar under 1 minutt.
+                    Fyll ut et enkelt skjema med informasjon om taket ditt – det
+                    tar under 1 minutt.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Forklar behovet ditt:
@@ -119,7 +121,7 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Brukervennlig skjema:
@@ -128,7 +130,7 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Gratis og uforpliktende:
@@ -149,16 +151,18 @@ const HowItWorks = (): JSX.Element => {
               alt="How it works 1"
               width={400}
               height={400}
+              className="w-full h-auto max-w-xs lg:max-w-none lg:w-[400px]"
             />
           </div>
-          <div className="flex flex-row items-center justify-between">
+          {/* Timeline Item 2 */}
+          <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-8">
             <div className="flex flex-row items-start gap-[40px]">
               <div className="bg-[#F0F1EB] pr-[7px] timeline-number">
                 <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                   02
                 </h3>
               </div>
-              <div className="flex flex-col gap-8 max-w-[480px]">
+              <div className="flex flex-col gap-8 w-full lg:max-w-[480px]">
                 <div className="flex flex-col gap-3">
                   <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                     Bli kontaktet av opptil 3 godkjente taktekkere
@@ -171,7 +175,7 @@ const HowItWorks = (): JSX.Element => {
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Kun forhåndsgodkjente taktekkere:
@@ -180,7 +184,7 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Direkte kontakt for befaring:
@@ -189,7 +193,7 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Du slipper å lete selv:
@@ -210,29 +214,31 @@ const HowItWorks = (): JSX.Element => {
               alt="How it works 2"
               width={400}
               height={400}
+              className="w-full h-auto max-w-xs lg:max-w-none lg:w-[400px]"
             />
           </div>
-          <div className="flex flex-row items-center justify-between">
+          {/* Timeline Item 3 */}
+          <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-8">
             <div className="flex flex-row items-start gap-[40px]">
               <div className="bg-[#F0F1EB] pr-[7px] timeline-number">
                 <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
                   03
                 </h3>
               </div>
-              <div className="flex flex-col gap-8 max-w-[480px]">
+              <div className="flex flex-col gap-8 w-full lg:max-w-[480px]">
                 <div className="flex flex-col gap-3">
                   <h3 className="font-inter font-bold text-[32px] leading-[40px] tracking-normal text-primary">
-                    Sammenlign tilbud &ndash; og velg det som passer best
+                    Sammenlign tilbud – og velg det som passer best
                   </h3>
                   <p className="font-outfit font-regular text-[18px] leading-[26px] tracking-normal text-primary">
                     Taktekkere konkurrerer om å vinne deg som kunde. Du
-                    sammenligner pris, erfaring og tilgjengelighet &ndash; og
-                    velger når du er klar.
+                    sammenligner pris, erfaring og tilgjengelighet – og velger
+                    når du er klar.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular max-w-[411px] text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Sammenlign pris og kvalitet:
@@ -241,7 +247,7 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">
                         Velg det beste tilbudet:
@@ -250,7 +256,7 @@ const HowItWorks = (): JSX.Element => {
                     </p>
                   </div>
                   <div className="flex flex-row gap-2 items-start">
-                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary" />
+                    <CheckCircleIcon className="mt-1 h-[20px] w-[23px] text-primary flex-shrink-0" />
                     <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-primary">
                       <span className="font-semibold">Trygt og enkelt:</span> du
                       beholder full kontroll hele veien
@@ -269,33 +275,37 @@ const HowItWorks = (): JSX.Element => {
               alt="How it works 3"
               width={400}
               height={400}
+              className="w-full h-auto max-w-xs lg:max-w-none lg:w-[400px]"
             />
           </div>
         </div>
       </div>
 
       {/* Section 4 */}
-      <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[148px] mb-[93px]">
-        {/* --- This top section is identical to your original code --- */}
-        <div className="w-fit bg-[#FFDBA0] rounded-[100px] px-[46px] py-[2px]">
+      <div className="max-w-[1170px] mx-auto flex flex-col justify-center mt-[148px] mb-[93px] px-4">
+        <div className="w-fit bg-[#FFDBA0] rounded-[100px] px-[46px] py-[2px] self-center lg:self-start">
           <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
             Slik fungerer det
           </label>
         </div>
-        <div className="mt-4 max-w-[440px] flex flex-col gap-2">
-          <p className="font-helvetica font-bold text-[48px] leading-[58px] tracking-normal text-primary">
+        <div className="mt-4 max-w-full lg:max-w-[440px] flex flex-col gap-2 text-center lg:text-left">
+          <p className="font-helvetica font-bold text-3xl lg:text-[48px] lg:leading-[58px] tracking-normal text-primary">
             Ofte stilte spørsmål & svar
           </p>
         </div>
-        <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626]">
+        <p className="mt-4 font-inter font-regular text-[18px] leading-[28px] tracking-normal text-[#262626] text-center lg:text-left">
           Her finner du svar på de vanligste spørsmålene knyttet til vår
           tjeneste.
         </p>
-
-        {/* --- FAQ Accordion Section --- */}
-        <div className="mt-12 max-w-[1170px] flex flex-row justify-between items-center">
-          <Image src="/images/faq.svg" alt="FAQ" width={391} height={391} />
-          <div className="flex flex-col max-w-[670px] w-full gap-5">
+        <div className="mt-12 w-full max-w-[1170px] flex flex-col lg:flex-row justify-between items-center gap-8">
+          <Image
+            src="/images/faq.svg"
+            alt="FAQ"
+            width={391}
+            height={391}
+            className="hidden lg:block"
+          />
+          <div className="flex flex-col w-full lg:max-w-[670px] gap-5">
             {faqData.map((item, index) => (
               <div
                 key={index}
@@ -317,14 +327,13 @@ const HowItWorks = (): JSX.Element => {
                     alt={openIndex === index ? "Minus" : "Plus"}
                     width={24}
                     height={24}
-                    className="transition-transform duration-300"
+                    className="transition-transform duration-300 flex-shrink-0"
                     style={{
                       transform:
                         openIndex === index ? "rotate(180deg)" : "rotate(0deg)",
                     }}
                   />
                 </div>
-                {/* The answer container with smooth transition */}
                 <div
                   className="overflow-hidden transition-all duration-500 ease-in-out"
                   style={{ maxHeight: openIndex === index ? "200px" : "0px" }}
@@ -342,6 +351,4 @@ const HowItWorks = (): JSX.Element => {
   );
 };
 
-export default function HowItWork() {
-  return <HowItWorks />;
-}
+export default HowItWorks;
