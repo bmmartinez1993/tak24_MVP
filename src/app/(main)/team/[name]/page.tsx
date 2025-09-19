@@ -7,15 +7,26 @@ import teamData from "@/data/team-data.json"; // Import the same data
 
 export const dynamic = "force-dynamic";
 
+type TeamMember = {
+  slug: string;
+  name: string;
+  title: string;
+  bioImageSrc: string;
+  bioShort: string;
+  bioLong: string;
+  socials?: { facebook?: string; linkedin?: string; instagram?: string };
+  contact: { location: string; email: string; phone: string };
+};
+
 export default async function TeamBioPage({
   params,
 }: {
-  params: { name: string };
+  params: Promise<{ name: string }>;
 }) {
   const { name } = await params;
 
   // Find the specific team member from the JSON data
-  const member = teamData.find(m => m.slug === name);
+  const member = (teamData as TeamMember[]).find((m) => m.slug === name);
 
   // If no member is found, show a 404 page
   if (!member) {
@@ -60,9 +71,9 @@ export default async function TeamBioPage({
                   {member.bioShort}
                 </p>
                 <div className="flex flex-row gap-6 justify-center lg:justify-start">
-                  {member.socials.facebook && <Link href={member.socials.facebook} target="_blank"><Image src="/images/facebook-circle.svg" alt="Facebook" width={48} height={48} /></Link>}
-                  {member.socials.linkedin && <Link href={member.socials.linkedin} target="_blank"><Image src="/images/linkedin-circle.svg" alt="LinkedIn" width={48} height={48} /></Link>}
-                  {member.socials.instagram && <Link href={member.socials.instagram} target="_blank"><Image src="/images/instagram-circle.svg" alt="Instagram" width={48} height={48} /></Link>}
+                  {member?.socials?.facebook && <Link href={member?.socials.facebook} target="_blank"><Image src="/images/facebook-circle.svg" alt="Facebook" width={48} height={48} /></Link>}
+                  {member?.socials?.linkedin && <Link href={member?.socials.linkedin} target="_blank"><Image src="/images/linkedin-circle.svg" alt="LinkedIn" width={48} height={48} /></Link>}
+                  {member?.socials?.instagram && <Link href={member?.socials.instagram} target="_blank"><Image src="/images/instagram-circle.svg" alt="Instagram" width={48} height={48} /></Link>}
                 </div>
               </div>
             </div>
