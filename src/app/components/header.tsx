@@ -1,5 +1,6 @@
 // components/Header.tsx
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Header() {
   return (
@@ -7,9 +8,7 @@ export default function Header() {
       <div className="max-w-[1210px] mx-auto px-5 py-[18px]">
         <div className="flex items-center justify-between">
           <Link href="/">
-            <p className="font-playfair font-extrabold text-[30px] tracking-[0.4px] text-primary">
-              Tak24
-            </p>
+            <Image src="/images/logo.svg" alt="Logo" width={90} height={40} />
           </Link>
 
           <nav className="hidden md:flex items-center gap-5">
