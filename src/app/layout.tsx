@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from 'next/script';
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/app/components/ThemeProvider";
 import ThemeSelector from "@/app/components/ThemeSelector";
@@ -40,10 +41,16 @@ export default function RootLayout({
           {/* Main content area */}
           <div className="flex-grow">{children}</div>
           {/* Floating Theme Selector */}
-          <div className="fixed bottom-5 right-5 z-50">
+          <div className="fixed top-[80px] right-5 z-50">
             <ThemeSelector />
           </div>
         </ThemeProvider>
+
+        {/* Add the reCAPTCHA Enterprise Script here */}
+        <Script 
+          src={`https://www.google.com/recaptcha/enterprise.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`} 
+          strategy="afterInteractive" 
+        />
       </body>
     </html>
   );

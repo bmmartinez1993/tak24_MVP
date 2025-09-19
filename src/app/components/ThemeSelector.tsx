@@ -53,7 +53,7 @@ export default function ThemeSelector() {
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute bottom-full right-0 mb-2 w-40 bg-background rounded-lg shadow-lg py-1 transition-all duration-300">
+        <div className="absolute right-0 mt-2 bg-background rounded-lg shadow-lg py-1 transition-all duration-300">
           {/* 3. Dynamically create a button for each available theme */}
           {themes.map((themeName) => (
             <button

@@ -8,25 +8,69 @@ import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 
 // --- Data and Reusable Card Component ---
 const reviews = [
-  { quote: "“Tak24 gjorde det utrolig enkelt å finne riktig taktekker. Jeg fikk tre tilbud på én dag og valgte et firma med god pris og mange gode referanser.”", name: "Karianne S.", location: "Oslo" },
-  { quote: "“Effektivt og trygt. Jeg fikk kontakt med tre seriøse aktører og kunne enkelt sammenligne. Jobben ble utført som avtalt.”", name: "Jørgen M.", location: "Trondheim" },
-  { quote: "“Veldig fornøyd med prosessen! Tydelig kommunikasjon, god oppfølging og gjort til avtalt pris.”", name: "Anita R.", location: "Bergen" },
-  { quote: "“Fantastisk tjeneste! Prosessen var rask, og taktekkerne vi ble koblet med var profesjonelle og ga konkurransedyktige priser. Anbefales på det sterkeste.”", name: "Lars H.", location: "Stavanger" },
-  { quote: "“Jeg sparte mye tid på å slippe å lete etter fagfolk selv. Fikk tre solide tilbud og er veldig fornøyd med jobben som ble gjort. Enkelt og genialt!”", name: "Silje T.", location: "Kristiansand" },
-  { quote: "“Rask respons og utmerket oppfølging fra både Tak24 og taktekkeren vi valgte. Hele prosessen fra A til Å var helt sømløs. Tommel opp!”", name: "Heidi N.", location: "Tromsø" },
+  {
+    quote:
+      "“Tak24 gjorde det utrolig enkelt å finne riktig taktekker. Jeg fikk tre tilbud på én dag og valgte et firma med god pris og mange gode referanser.”",
+    name: "Karianne S.",
+    location: "Oslo",
+  },
+  {
+    quote:
+      "“Effektivt og trygt. Jeg fikk kontakt med tre seriøse aktører og kunne enkelt sammenligne. Jobben ble utført som avtalt.”",
+    name: "Jørgen M.",
+    location: "Trondheim",
+  },
+  {
+    quote:
+      "“Veldig fornøyd med prosessen! Tydelig kommunikasjon, god oppfølging og gjort til avtalt pris.”",
+    name: "Anita R.",
+    location: "Bergen",
+  },
+  {
+    quote:
+      "“Fantastisk tjeneste! Prosessen var rask, og taktekkerne vi ble koblet med var profesjonelle og ga konkurransedyktige priser. Anbefales på det sterkeste.”",
+    name: "Lars H.",
+    location: "Stavanger",
+  },
+  {
+    quote:
+      "“Jeg sparte mye tid på å slippe å lete etter fagfolk selv. Fikk tre solide tilbud og er veldig fornøyd med jobben som ble gjort. Enkelt og genialt!”",
+    name: "Silje T.",
+    location: "Kristiansand",
+  },
+  {
+    quote:
+      "“Rask respons og utmerket oppfølging fra både Tak24 og taktekkeren vi valgte. Hele prosessen fra A til Å var helt sømløs. Tommel opp!”",
+    name: "Heidi N.",
+    location: "Tromsø",
+  },
 ];
 
 // Data for the review cards
-const ReviewCard = ({ quote, name, location }: { quote: string, name: string, location: string }) => (
+const ReviewCard = ({
+  quote,
+  name,
+  location,
+}: {
+  quote: string;
+  name: string;
+  location: string;
+}) => (
   // This is where the responsive widths are now defined
   <div className="flex flex-col justify-between flex-shrink-0 w-4/5 md:w-[calc(50%-15px)] lg:w-[calc(33.333%-20px)] snap-center p-6 rounded-[16px] border border-[#E9E9E9] bg-white shadow-[8px_8px_30px_0px_#0000000A] min-h-[270px]">
     <div className="flex flex-col gap-3">
       <Image src="/images/rating2.svg" alt="Rating" width={149} height={28} />
-      <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-primary">{quote}</p>
+      <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-primary">
+        {quote}
+      </p>
     </div>
     <div className="flex flex-col">
-      <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-primary">{name}</p>
-      <p className="font-aeonik font-regular text-[14px] leading-[24px] tracking-normal text-primary">{location}</p>
+      <p className="font-aeonik font-bold text-[18px] leading-[28px] tracking-normal text-primary">
+        {name}
+      </p>
+      <p className="font-aeonik font-regular text-[14px] leading-[24px] tracking-normal text-primary">
+        {location}
+      </p>
     </div>
   </div>
 );
@@ -35,7 +79,7 @@ const LandingPage = (): JSX.Element => {
   // --- Simplified Carousel Logic ---
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  const scroll = (direction: 'left' | 'right') => {
+  const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
       const container = scrollContainerRef.current;
       const firstCard = container.children[0] as HTMLElement;
@@ -43,10 +87,10 @@ const LandingPage = (): JSX.Element => {
         const cardWidth = firstCard.offsetWidth;
         const gap = 30; // Matches gap-[30px]
         const scrollAmount = cardWidth + gap;
-        
-        container.scrollBy({ 
-          left: direction === 'left' ? -scrollAmount : scrollAmount, 
-          behavior: 'smooth' 
+
+        container.scrollBy({
+          left: direction === "left" ? -scrollAmount : scrollAmount,
+          behavior: "smooth",
         });
       }
     }
@@ -262,44 +306,58 @@ const LandingPage = (): JSX.Element => {
       {/* Section 4 - Anmeldelser (Corrected) */}
       <div className="flex flex-col justify-center items-center mt-[54px] w-full">
         <div className="bg-[#FFDBA0] rounded-[100px] px-[35.5px] py-[2px]">
-          <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">Anmeldelser</label>
+          <label className="font-aeonik font-regular leading-7 tracking-normal text-center text-[14px] text-black">
+            Anmeldelser
+          </label>
         </div>
         <div className="mt-7 w-full max-w-[1170px] flex flex-col gap-4 px-4">
-          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-primary">Vi gjør takprosjekt enklere</h2>
+          <h2 className="font-inter font-bold text-[40px] leading-[48px] tracking-normal text-center text-primary">
+            Vi gjør takprosjekt enklere
+          </h2>
           <p className="font-outfit font-regular text-[16px] leading-[24px] tracking-normal text-center text-primary">
-            Mange betaler for mye, velger feil leverandør – eller ender opp med dårlig arbeid. Våre kunder gjør det riktig fra start.
+            Mange betaler for mye, velger feil leverandør – eller ender opp med
+            dårlig arbeid. Våre kunder gjør det riktig fra start.
           </p>
         </div>
-        
+
         {/* This is the container for the carousel */}
         <div className="relative mt-[48px] w-full max-w-[1170px] mx-auto">
-            
-            {/* Left Arrow Button with responsive positioning */}
-            <button 
-              onClick={() => scroll('left')}
-              className="absolute top-1/2 -translate-y-1/2 z-10 hidden lg:flex items-center justify-center w-14 h-14 rounded-full transition-all left-2 xl:left-[-60px]"
-              aria-label="Scroll left"
-            >
-              <Image src="/images/arrow-left.svg" alt="Arrow Left" width={56} height={56} />
-            </button>
-            
-            <div 
-              ref={scrollContainerRef}
-              className="overflow-x-auto snap-x snap-mandatory flex flex-row gap-[30px] no-scrollbar px-4 lg:px-0"
-            >
-              {reviews.map((review) => (
-                <ReviewCard key={review.name} {...review} />
-              ))}
-            </div>
+          {/* Left Arrow Button with responsive positioning */}
+          <button
+            onClick={() => scroll("left")}
+            className="absolute top-1/2 -translate-y-1/2 z-10 hidden lg:flex items-center justify-center w-14 h-14 rounded-full transition-all left-2 xl:left-[-60px]"
+            aria-label="Scroll left"
+          >
+            <Image
+              src="/images/arrow-left.svg"
+              alt="Arrow Left"
+              width={56}
+              height={56}
+            />
+          </button>
 
-            {/* Right Arrow Button with responsive positioning */}
-            <button 
-              onClick={() => scroll('right')}
-              className="absolute top-1/2 -translate-y-1/2 z-10 hidden lg:flex items-center justify-center w-14 h-14 rounded-full transition-all right-2 xl:right-[-60px]"
-              aria-label="Scroll right"
-            >
-              <Image src="/images/arrow-right.svg" alt="Arrow Right" width={56} height={56} />
-            </button>
+          <div
+            ref={scrollContainerRef}
+            className="overflow-x-auto snap-x snap-mandatory flex flex-row gap-[30px] no-scrollbar px-4 lg:px-0"
+          >
+            {reviews.map((review) => (
+              <ReviewCard key={review.name} {...review} />
+            ))}
+          </div>
+
+          {/* Right Arrow Button with responsive positioning */}
+          <button
+            onClick={() => scroll("right")}
+            className="absolute top-1/2 -translate-y-1/2 z-10 hidden lg:flex items-center justify-center w-14 h-14 rounded-full transition-all right-2 xl:right-[-60px]"
+            aria-label="Scroll right"
+          >
+            <Image
+              src="/images/arrow-right.svg"
+              alt="Arrow Right"
+              width={56}
+              height={56}
+            />
+          </button>
         </div>
       </div>
 
@@ -317,36 +375,48 @@ const LandingPage = (): JSX.Element => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Om tak24.no
-              </label>
-            </div>
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Slik fungerer det
-              </label>
-            </div>
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Kvalitetssikring
-              </label>
-            </div>
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Ofte stilte spørsmål
-              </label>
-            </div>
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Samarbeid
-              </label>
-            </div>
-            <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
-              <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary">
-                Tak kalkulator
-              </label>
-            </div>
+            <Link href="https://tak24.no" target="_blank">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Om tak24.no
+                </label>
+              </div>
+            </Link>
+            <Link href="/slik-fungerer-det">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Slik fungerer det
+                </label>
+              </div>
+            </Link>
+            <Link href="/kvalitetssikring">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Kvalitetssikring
+                </label>
+              </div>
+            </Link>
+            <Link href="/faq">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Ofte stilte spørsmål
+                </label>
+              </div>
+            </Link>
+            <Link href="/partner">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Samarbeid
+                </label>
+              </div>
+            </Link>
+            <Link href="https://tak-kalkulator.no" target="_blank">
+              <div className="px-4 py-[10px] rounded-lg border border-[#E9EBEB] bg-white shadow-[2px_2px_9px_0px_#0000000A]">
+                <label className="font-outfit font-medium text-[16px] leading-[24px] tracking-normal text-primary pointer-events-none">
+                  Tak kalkulator
+                </label>
+              </div>
+            </Link>
           </div>
         </div>
         <Image
@@ -360,8 +430,13 @@ const LandingPage = (): JSX.Element => {
 
       {/* CSS utility to hide scrollbars */}
       <style jsx global>{`
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
       `}</style>
     </>
   );
