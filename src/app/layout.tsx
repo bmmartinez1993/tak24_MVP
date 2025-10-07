@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Script from 'next/script';
+import Script from "next/script";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/app/components/ThemeProvider";
 import ThemeSelector from "@/app/components/ThemeSelector";
@@ -20,6 +20,16 @@ export const metadata: Metadata = {
   title: "Tak24 - Få 3 tilbud fra kvalitetssikrede taktekkere",
   description:
     "Tak24 kobler deg med de beste taktekkerne i ditt område. Helt gratis og uforpliktende.",
+
+  // ADD THIS ROBOTS OBJECT
+  robots: {
+    index: false, // This is the "no-index" instruction
+    follow: false, // This tells crawlers not to follow any links on the pages
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -47,9 +57,9 @@ export default function RootLayout({
         </ThemeProvider>
 
         {/* Add the reCAPTCHA Enterprise Script here */}
-        <Script 
-          src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY}`} 
-          strategy="afterInteractive" 
+        <Script
+          src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY}`}
+          strategy="afterInteractive"
         />
       </body>
     </html>
